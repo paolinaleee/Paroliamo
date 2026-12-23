@@ -60,6 +60,156 @@ footer{text-align:center;padding:25px;color:#888}
 .nav-button{border:0;border-radius:14px;padding:12px 17px;background:#eae3ff;color:var(--purple);font-weight:800;font-family:inherit;cursor:pointer}
 .next-button{background:var(--purple);color:white}
 .nav-button:disabled{opacity:.4;cursor:not-allowed}
+
+/* MATCHING GAME */
+
+.game-box{
+  max-width:760px;
+  margin:45px auto 25px;
+  padding:25px;
+  background:#faf8ff;
+  border:1px solid #eee8ff;
+  border-radius:24px;
+  text-align:center;
+}
+
+.game-heading h2{
+  color:var(--purple);
+  margin:8px 0;
+  font-size:25px;
+}
+
+.game-heading p{
+  color:#777;
+  margin:5px 0 22px;
+}
+
+.game-icon{
+  font-size:38px;
+}
+
+.game-stats{
+  display:flex;
+  justify-content:center;
+  gap:35px;
+  margin:20px 0 15px;
+}
+
+.game-stat{
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+}
+
+.stat-number{
+  font-size:23px;
+  font-weight:900;
+  color:var(--purple);
+}
+
+.stat-label{
+  font-size:13px;
+  color:#888;
+}
+
+.game-progress{
+  height:9px;
+  background:#eee8ff;
+  border-radius:20px;
+  overflow:hidden;
+  margin-bottom:22px;
+}
+
+#gameProgressFill{
+  height:100%;
+  width:0%;
+  background:var(--purple);
+  border-radius:20px;
+  transition:width .35s;
+}
+
+.matching-game{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:12px;
+}
+
+.match-card{
+  min-height:85px;
+  padding:12px 8px;
+  border:2px solid #e8e0ff;
+  border-radius:16px;
+  background:white;
+  color:#51416f;
+  font-family:inherit;
+  font-size:16px;
+  font-weight:800;
+  cursor:pointer;
+  transition:all .2s;
+  overflow-wrap:anywhere;
+}
+
+.match-card:hover{
+  border-color:var(--purple);
+  transform:translateY(-2px);
+}
+
+.match-card.selected{
+  background:#eee8ff;
+  border-color:var(--purple);
+  color:var(--purple);
+}
+
+.match-card.correct{
+  background:#e1f7e9;
+  border-color:#62c78a;
+  color:#287c48;
+  opacity:.65;
+  cursor:default;
+}
+
+.match-card.wrong{
+  background:#ffe7e7;
+  border-color:#ed8585;
+  color:#b83c3c;
+}
+
+.match-card:disabled{
+  cursor:default;
+}
+
+.game-message{
+  min-height:28px;
+  margin:20px 0 14px;
+  color:#6b568d;
+  font-weight:700;
+}
+
+.game-restart{
+  margin-top:5px;
+}
+
+@media(max-width:600px){
+  .game-box{
+    padding:16px;
+    margin:30px auto;
+  }
+
+  .matching-game{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:9px;
+  }
+
+  .match-card{
+    min-height:75px;
+    font-size:14px;
+  }
+
+  .game-stats{
+    gap:25px;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -128,13 +278,45 @@ footer{text-align:center;padding:25px;color:#888}
     <button class="nav-button next-button" id="nextCard" onclick="changeCard(1)">Наступне слово →</button>
   </div>
 </div>
-</section>
-</main>
-<footer>Paroliamo · Impara, gioca, parla! 💜</footer>
+  
+<div class="game-box">
+  <div class="game-heading">
+    <span class="game-icon">🎯</span>
+    <h2>Trova la coppia!</h2>
+    <p>Abbina le parole italiane alle traduzioni ucraine.</p>
+  </div>
+
+  <div class="game-stats">
+    <div class="game-stat">
+      <span class="stat-number" id="pairsFound">0/6</span>
+      <span class="stat-label">Знайдено пар</span>
+    </div>
+    <div class="game-stat">
+      <span class="stat-number" id="mistakes">0</span>
+      <span class="stat-label">Помилки</span>
+    </div>
+  </div>
+
+  <div class="game-progress">
+    <div id="gameProgressFill"></div>
+  </div>
+
+  <div class="matching-game" id="matchingGame"></div>
+
+  <div id="gameMessage" class="game-message">
+    Обери італійське слово та відповідний переклад!
+  </div>
+
+  <button class="primary game-restart" onclick="startMatchingGame()">
+    🔄 Почати знову
+  </button>
+</div>
 
 </section>
 </main>
 <footer>Paroliamo · Impara, gioca, parla! 💜</footer>
+
+
 <script>
   
 const restaurantCards = [
@@ -182,6 +364,153 @@ function changeCard(direction){
 }
 
 showCard();
+
+// MATCHING GAME
+
+const matchingWords = [
+  {id:1, italian:"il menù", ukrainian:"меню"},
+  {id:2, italian:"il cameriere", ukrainian:"офіціант"},
+  {id:3, italian:"il tavolo", ukrainian:"стіл"},
+  {id:4, italian:"il conto", ukrainian:"рахунок"},
+  {id:5, italian:"il piatto", ukrainian:"страва, тарілка"},
+  {id:6, italian:"il bicchiere", ukrainian:"склянка"}
+];
+
+let selectedCards = [];
+let matchedPairs = 0;
+let gameMistakes = 0;
+let gameLocked = false;
+
+function startMatchingGame(){
+  selectedCards = [];
+  matchedPairs = 0;
+  gameMistakes = 0;
+  gameLocked = false;
+
+  document.getElementById("pairsFound").textContent = "0/6";
+  document.getElementById("mistakes").textContent = "0";
+  document.getElementById("gameProgressFill").style.width = "0%";
+  document.getElementById("gameMessage").textContent =
+    "Обери італійське слово та відповідний переклад!";
+
+  const cards = [];
+
+  matchingWords.forEach(word => {
+    cards.push({
+      id:word.id,
+      type:"italian",
+      text:word.italian
+    });
+
+    cards.push({
+      id:word.id,
+      type:"ukrainian",
+      text:word.ukrainian
+    });
+  });
+
+  for(let i = cards.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [cards[i], cards[j]] = [cards[j], cards[i]];
+  }
+
+  const game = document.getElementById("matchingGame");
+  game.innerHTML = "";
+
+  cards.forEach(card => {
+    const button = document.createElement("button");
+
+    button.className = "match-card";
+    button.textContent = card.text;
+    button.type = "button";
+
+    button.dataset.id = card.id;
+    button.dataset.cardType = card.type;
+
+    button.addEventListener("click", () => selectMatchCard(button));
+
+    game.appendChild(button);
+  });
+}
+
+function selectMatchCard(button){
+  if(gameLocked ||
+     button.disabled ||
+     button.classList.contains("selected")){
+    return;
+  }
+
+  button.classList.add("selected");
+  selectedCards.push(button);
+
+  if(selectedCards.length === 2){
+    checkMatch();
+  }
+}
+
+function checkMatch(){
+  const first = selectedCards[0];
+  const second = selectedCards[1];
+
+  const isCorrect =
+    first.dataset.id === second.dataset.id &&
+    first.dataset.cardType !== second.dataset.cardType;
+
+  if(isCorrect){
+    first.classList.remove("selected");
+    second.classList.remove("selected");
+
+    first.classList.add("correct");
+    second.classList.add("correct");
+
+    first.disabled = true;
+    second.disabled = true;
+
+    matchedPairs++;
+
+    document.getElementById("pairsFound").textContent =
+      matchedPairs + "/6";
+
+    document.getElementById("gameProgressFill").style.width =
+      (matchedPairs / matchingWords.length * 100) + "%";
+
+    selectedCards = [];
+
+    if(matchedPairs === matchingWords.length){
+      document.getElementById("gameMessage").textContent =
+        "🎉 Bravissima! Усі пари знайдено!";
+
+    } else {
+      document.getElementById("gameMessage").textContent =
+        "✨ Правильно! Чудова робота!";
+    }
+
+  } else {
+    gameMistakes++;
+
+    document.getElementById("mistakes").textContent =
+      gameMistakes;
+
+    document.getElementById("gameMessage").textContent =
+      "Спробуй ще раз! 😊";
+
+    first.classList.add("wrong");
+    second.classList.add("wrong");
+
+    gameLocked = true;
+
+    setTimeout(() => {
+      first.classList.remove("selected", "wrong");
+      second.classList.remove("selected", "wrong");
+
+      selectedCards = [];
+      gameLocked = false;
+    }, 850);
+  }
+}
+
+// Запускаємо гру при відкритті сторінки
+startMatchingGame();
 
 function speak(text){
  if(!('speechSynthesis' in window)){alert('Озвучення не підтримується цим браузером.');return}
