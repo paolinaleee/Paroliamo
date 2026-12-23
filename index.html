@@ -373,7 +373,188 @@ footer{text-align:center;padding:25px;color:#888}
     font-size:13px;
   }
 }
+/* AUDIO QUIZ */
 
+.audio-box{
+  max-width:760px;
+  margin:35px auto 25px;
+  padding:25px;
+  background:#fff9f3;
+  border:1px solid #f5e8dc;
+  border-radius:24px;
+  text-align:center;
+}
+
+.audio-heading h2{
+  color:var(--purple);
+  margin:8px 0;
+  font-size:25px;
+}
+
+.audio-heading p{
+  color:#777;
+  margin:5px 0 22px;
+}
+
+.audio-icon{
+  font-size:38px;
+}
+
+.audio-stats{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  margin:20px 0 12px;
+  color:var(--purple);
+  font-weight:800;
+}
+
+.audio-progress{
+  height:9px;
+  background:#f0e6dc;
+  border-radius:20px;
+  overflow:hidden;
+  margin-bottom:22px;
+}
+
+#audioProgressFill{
+  height:100%;
+  width:0%;
+  background:#e6ad7b;
+  border-radius:20px;
+  transition:width .35s;
+}
+
+.audio-player{
+  margin:25px 0;
+}
+
+.audio-play{
+  border:0;
+  border-radius:18px;
+  padding:20px 30px;
+  background:var(--purple);
+  color:white;
+  font-family:inherit;
+  font-size:18px;
+  font-weight:800;
+  cursor:pointer;
+  transition:transform .2s;
+}
+
+.audio-play:hover{
+  transform:scale(1.04);
+}
+
+.audio-player p{
+  color:#999;
+  font-size:13px;
+  margin-top:10px;
+}
+
+.audio-box h3{
+  color:#51416f;
+  font-size:20px;
+  margin:20px 0;
+}
+
+.audio-options{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:11px;
+  max-width:480px;
+  margin:0 auto;
+}
+
+.audio-option{
+  padding:15px;
+  border:2px solid #f0e1d4;
+  border-radius:15px;
+  background:white;
+  color:#51416f;
+  font-family:inherit;
+  font-size:16px;
+  font-weight:800;
+  cursor:pointer;
+  transition:all .2s;
+}
+
+.audio-option:hover:not(:disabled){
+  border-color:var(--purple);
+  transform:translateY(-2px);
+}
+
+.audio-option.correct{
+  background:#e1f7e9;
+  border-color:#62c78a;
+  color:#287c48;
+}
+
+.audio-option.wrong{
+  background:#ffe7e7;
+  border-color:#ed8585;
+  color:#b83c3c;
+}
+
+.audio-option:disabled{
+  cursor:default;
+}
+
+.audio-feedback{
+  min-height:28px;
+  margin:17px 0;
+  font-weight:800;
+  color:#6b568d;
+}
+
+#audioNext:disabled{
+  opacity:.45;
+  cursor:not-allowed;
+}
+
+.audio-result{
+  padding:20px 5px;
+}
+
+.audio-result h3{
+  color:var(--purple);
+  font-size:27px;
+}
+
+.audio-result p{
+  font-size:19px;
+  color:#66547f;
+  margin:20px 0;
+}
+
+@media(max-width:600px){
+  .audio-box{
+    padding:16px;
+    margin:25px auto;
+  }
+
+  .audio-heading h2{
+    font-size:22px;
+  }
+
+  .audio-box h3{
+    font-size:18px;
+  }
+
+  .audio-play{
+    font-size:16px;
+    padding:17px 22px;
+  }
+
+  .audio-option{
+    font-size:15px;
+    padding:13px;
+  }
+
+  .audio-stats{
+    font-size:13px;
+  }
+}
 </style>
 </head>
 <body>
@@ -507,6 +688,49 @@ footer{text-align:center;padding:25px;color:#888}
     <h3>Complimenti!</h3>
     <p id="quizFinalScore"></p>
     <button class="primary" onclick="startQuiz()">🔄 Спробувати ще раз</button>
+  </div>
+</div>
+  </div>
+</div>
+
+<div class="audio-box">
+  <div class="audio-heading">
+    <span class="audio-icon">🎧</span>
+    <h2>Ascolta e scegli!</h2>
+    <p>Ascolta la parola italiana e scegli la traduzione corretta.</p>
+  </div>
+
+  <div class="audio-stats">
+    <span id="audioCounter">Запитання 1 із 6</span>
+    <span id="audioScore">⭐ 0 балів</span>
+  </div>
+
+  <div class="audio-progress">
+    <div id="audioProgressFill"></div>
+  </div>
+
+  <div id="audioContent">
+    <div class="audio-player">
+      <button type="button" class="audio-play" onclick="playAudioWord()">
+        🔊 Прослухати слово
+      </button>
+      <p>Натисни, щоб прослухати ще раз</p>
+    </div>
+
+    <h3>Обери правильний переклад</h3>
+    <div id="audioOptions" class="audio-options"></div>
+    <p id="audioFeedback" class="audio-feedback"></p>
+
+    <button id="audioNext" class="primary" onclick="nextAudioQuestion()" disabled>
+      Наступне запитання →
+    </button>
+  </div>
+
+  <div id="audioResult" class="audio-result" style="display:none">
+    <div class="audio-icon">🏆</div>
+    <h3>Ottimo ascolto!</h3>
+    <p id="audioFinalScore"></p>
+    <button class="primary" onclick="startAudioQuiz()">🔄 Спробувати ще раз</button>
   </div>
 </div>
 
@@ -881,7 +1105,183 @@ function finishQuiz(){
 
 // Запускаємо тест при завантаженні сторінки
 startQuiz();
+// AUDIO QUIZ: ASCOLTA E SCEGLI
 
+const audioQuestions = [
+  {
+    word:"il menù",
+    correct:"меню",
+    options:["меню","рахунок","страва"]
+  },
+  {
+    word:"il cameriere",
+    correct:"офіціант",
+    options:["кухар","офіціант","власник ресторану"]
+  },
+  {
+    word:"il tavolo",
+    correct:"стіл",
+    options:["стілець","склянка","стіл"]
+  },
+  {
+    word:"il conto",
+    correct:"рахунок",
+    options:["замовлення","рахунок","меню"]
+  },
+  {
+    word:"il piatto",
+    correct:"страва",
+    options:["страва / тарілка","хліб","склянка"]
+  },
+  {
+    word:"il bicchiere",
+    correct:"склянка",
+    options:["пляшка","чашка","склянка"]
+  }
+];
+
+let currentAudioQuestion = 0;
+let audioPoints = 0;
+let audioAnswered = false;
+
+function startAudioQuiz(){
+  currentAudioQuestion = 0;
+  audioPoints = 0;
+  audioAnswered = false;
+
+  document.getElementById("audioContent").style.display = "block";
+  document.getElementById("audioResult").style.display = "none";
+
+  showAudioQuestion();
+}
+
+function showAudioQuestion(){
+  const question = audioQuestions[currentAudioQuestion];
+
+  audioAnswered = false;
+
+  document.getElementById("audioCounter").textContent =
+    "Запитання " + (currentAudioQuestion + 1) + " із " + audioQuestions.length;
+
+  document.getElementById("audioScore").textContent =
+    "⭐ " + audioPoints + " балів";
+
+  document.getElementById("audioProgressFill").style.width =
+    (currentAudioQuestion / audioQuestions.length * 100) + "%";
+
+  document.getElementById("audioFeedback").textContent = "";
+
+  const nextButton = document.getElementById("audioNext");
+  nextButton.disabled = true;
+
+  nextButton.textContent =
+    currentAudioQuestion === audioQuestions.length - 1
+      ? "Побачити результат →"
+      : "Наступне запитання →";
+
+  const optionsBox = document.getElementById("audioOptions");
+  optionsBox.innerHTML = "";
+
+  const shuffledOptions = [...question.options];
+
+  for(let i = shuffledOptions.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [shuffledOptions[i], shuffledOptions[j]] =
+      [shuffledOptions[j], shuffledOptions[i]];
+  }
+
+  shuffledOptions.forEach(option => {
+    const button = document.createElement("button");
+
+    button.type = "button";
+    button.className = "audio-option";
+    button.textContent = option;
+
+    button.addEventListener("click", () =>
+      checkAudioAnswer(button, option)
+    );
+
+    optionsBox.appendChild(button);
+  });
+}
+
+function playAudioWord(){
+  if(!audioAnswered){
+    speak(audioQuestions[currentAudioQuestion].word);
+  }
+}
+
+function checkAudioAnswer(button, answer){
+  if(audioAnswered) return;
+
+  audioAnswered = true;
+
+  const question = audioQuestions[currentAudioQuestion];
+  const buttons = document.querySelectorAll(".audio-option");
+
+  buttons.forEach(optionButton => {
+    optionButton.disabled = true;
+
+    if(optionButton.textContent === question.correct){
+      optionButton.classList.add("correct");
+    }
+  });
+
+  const feedback = document.getElementById("audioFeedback");
+
+  if(answer === question.correct){
+    audioPoints++;
+
+    feedback.textContent = "🎉 Bravissima! Правильно!";
+
+  } else {
+    button.classList.add("wrong");
+
+    feedback.textContent =
+      "😊 Не зовсім! Правильна відповідь: " + question.correct;
+  }
+
+  document.getElementById("audioScore").textContent =
+    "⭐ " + audioPoints + " балів";
+
+  document.getElementById("audioNext").disabled = false;
+}
+
+function nextAudioQuestion(){
+  if(!audioAnswered) return;
+
+  currentAudioQuestion++;
+
+  if(currentAudioQuestion < audioQuestions.length){
+    showAudioQuestion();
+  } else {
+    finishAudioQuiz();
+  }
+}
+
+function finishAudioQuiz(){
+  document.getElementById("audioProgressFill").style.width = "100%";
+  document.getElementById("audioContent").style.display = "none";
+  document.getElementById("audioResult").style.display = "block";
+
+  let message = "";
+
+  if(audioPoints === 6){
+    message = "Perfetto! Hai riconosciuto tutte le parole! 🏆";
+  } else if(audioPoints >= 4){
+    message = "Molto bene! Чудовий результат! 🌟";
+  } else if(audioPoints >= 2){
+    message = "Bravo! Продовжуй тренувати слух! 💜";
+  } else {
+    message = "Не здавайся! Спробуй ще раз! 🌱";
+  }
+
+  document.getElementById("audioFinalScore").textContent =
+    "Твій результат: " + audioPoints + " із 6 балів. " + message;
+}
+
+// Запускаємо аудіогру при завантаженні сторінки
+startAudioQuiz();
 function speak(text){
  if(!('speechSynthesis' in window)){alert('Озвучення не підтримується цим браузером.');return}
  speechSynthesis.cancel();
