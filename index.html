@@ -879,6 +879,8 @@ function checkMatch(){
     first.dataset.cardType !== second.dataset.cardType;
 
   if(isCorrect){
+    playSound("correct");
+
     first.classList.remove("selected");
     second.classList.remove("selected");
 
@@ -907,7 +909,9 @@ function checkMatch(){
         "✨ Правильно! Чудова робота!";
     }
 
-  } else {
+} else {
+    playSound("wrong");
+
     gameMistakes++;
 
     document.getElementById("mistakes").textContent =
@@ -1057,9 +1061,11 @@ function checkQuizAnswer(button, answer){
 
   if(answer === question.answer){
     quizPoints++;
+    playSound("correct");
     feedback.textContent = "🎉 Bravissima! Правильна відповідь! " +
       question.explanation;
   } else {
+    playSound("wrong");
     button.classList.add("wrong");
     feedback.textContent = "😊 Не зовсім! " + question.explanation;
   }
@@ -1130,7 +1136,7 @@ const audioQuestions = [
   },
   {
     word:"il piatto",
-    correct:"страва",
+    correct:"страва / тарілка",
     options:["страва / тарілка","хліб","склянка"]
   },
   {
@@ -1231,10 +1237,12 @@ function checkAudioAnswer(button, answer){
 
   if(answer === question.correct){
     audioPoints++;
+    playSound("correct");
 
     feedback.textContent = "🎉 Bravissima! Правильно!";
 
   } else {
+    playSound("wrong");
     button.classList.add("wrong");
 
     feedback.textContent =
@@ -1282,13 +1290,80 @@ function finishAudioQuiz(){
 
 // Запускаємо аудіогру при завантаженні сторінки
 startAudioQuiz();
-function speak(text){
- if(!('speechSynthesis' in window)){alert('Озвучення не підтримується цим браузером.');return}
- speechSynthesis.cancel();
- const utterance=new SpeechSynthesisUtterance(text);
- utterance.lang='it-IT';
- utterance.rate=0.85;
- speechSynthesis.speak(utterance);
+// SOUND EFFECTS
+
+let audioContext;
+
+function playSound(type){
+  try{
+    if(!audioContext){
+      audioContext = new (window.AudioContext || window.webkitAudioContext)();
+    }
+
+    if(audioContext.state === "suspended"){
+      audioContext.resume();
+    }
+
+    const now = audioContext.currentTime;
+
+    const notes = type === "correct"
+      ? [523.25, 659.25, 783.99]
+      : [220, 164.81];
+
+    notes.forEach((frequency, index) => {
+      const oscillator = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+
+      oscillator.type = "sine";
+      oscillator.frequency.value = frequency;
+
+      const start = now + index * (type === "correct" ? 0.12 : 0.16);
+
+      gain.gain.setValueAtTime(0.0001, start);
+      gain.gain.exponentialRampToValueAtTime(0.16, start + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.2);
+
+      oscillator.connect(gain);
+      gain.connect(audioContext.destination);
+
+      oscillator.start(start);
+      oscillator.stop(start + 0.22);
+    });
+
+  } catch(error){
+    console.log("Звуковий ефект недоступний", error);
+  }
+}
+  function speak(text){
+  if(!('speechSynthesis' in window)){
+    alert('Озвучення не підтримується цим браузером.');
+    return;
+  }
+
+  speechSynthesis.cancel();
+
+  const utterance = new SpeechSynthesisUtterance(text);
+  utterance.lang = 'it-IT';
+  utterance.rate = 0.85;
+  utterance.pitch = 1.05;
+
+  const voices = speechSynthesis.getVoices();
+
+  const italianVoices = voices.filter(voice =>
+    voice.lang.toLowerCase().startsWith('it')
+  );
+
+  const femaleVoice = italianVoices.find(voice =>
+    /female|woman|femminile|alice|elsa|lucia|paola/i.test(voice.name)
+  );
+
+  if(femaleVoice){
+    utterance.voice = femaleVoice;
+  } else if(italianVoices.length > 0){
+    utterance.voice = italianVoices[0];
+  }
+
+  speechSynthesis.speak(utterance);
 }
 </script>
 </body>
