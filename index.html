@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paroliamo — Impara l'italiano!</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
+:root{--purple:#7655d9;--light:#f3efff;--green:#b8e8bd;--ink:#292541;--orange:#ffb66d}
+*{box-sizing:border-box}
+body{margin:0;background:#faf9ff;color:var(--ink);font-family:Nunito,sans-serif}
+header{padding:20px 7%;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:27px;font-weight:900;color:var(--purple)}
+.logo span{color:#65b77c}
+.login{border:0;background:var(--light);color:var(--purple);padding:11px 20px;border-radius:18px;font-weight:800}
+main{max-width:1100px;margin:auto;padding:25px 6% 70px}
+.hero{background:linear-gradient(120deg,#e9e2ff,#e2f6e5);border-radius:30px;padding:38px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.12;margin:0 0 15px}
+.hero p{font-size:17px;max-width:470px;line-height:1.6}
+.mascot{font-size:100px;background:#fff9;border-radius:50%;width:175px;height:175px;display:grid;place-items:center;flex-shrink:0}
+.tag{color:var(--purple);font-weight:900;letter-spacing:1px}
+h2{font-size:25px;margin:38px 0 16px}
+.levels{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.level{padding:20px 12px;border-radius:22px;background:white;border:2px solid #eee9ff;text-align:center}
+.level strong{display:block;font-size:25px;color:var(--purple)}
+.level small{color:#777}
+.level.active{background:#f0ebff;border-color:var(--purple)}
+.lesson{background:white;border-radius:25px;padding:25px;margin-top:20px;box-shadow:0 8px 30px #4030800d}
+.lesson-head{display:flex;justify-content:space-between;gap:12px;align-items:center}
+.pill{background:#e9f7e9;color:#39844c;border-radius:30px;padding:7px 13px;font-size:13px;font-weight:900}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:18px}
+.word{background:#faf8ff;border-radius:18px;padding:17px;text-align:center}
+.word .emoji{font-size:32px}
+.word h3{margin:7px 0 2px;font-size:20px}
+.word p{margin:3px;color:#777}
+button{cursor:pointer;font-family:inherit}
+.listen{border:0;background:#eae3ff;color:var(--purple);padding:9px 15px;border-radius:14px;font-weight:900;margin-top:9px}
+.primary{border:0;background:var(--purple);color:white;padding:14px 23px;border-radius:16px;font-size:16px;font-weight:900}
+footer{text-align:center;padding:25px;color:#888}
+@media(max-width:650px){.hero{padding:25px;flex-direction:column-reverse;align-items:flex-start}.mascot{width:105px;height:105px;font-size:65px;align-self:center}.levels{grid-template-columns:repeat(2,1fr)}.cards{grid-template-columns:1fr 1fr}header{padding:17px 5%}.lesson-head{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">paro<span>l</span>iamo 🇮🇹</div>
+  <button class="login" onclick="alert('Особистий кабінет учня додамо на наступному етапі!')">Мій кабінет ↗</button>
+</header>
+<main>
+<section class="hero">
+  <div>
+    <div class="tag">BENVENUTI SU PAROLIAMO!</div>
+    <h1>Італійська —<br>слово за словом 💜</h1>
+    <p>Вивчай нові слова, тренуй пам'ять, грай та відкривай для себе красу італійської мови!</p>
+    <button class="primary" onclick="document.getElementById('lezione').scrollIntoView({behavior:'smooth'})">Почати навчання →</button>
+  </div>
+  <div class="mascot" aria-label="Талісман Paroliamo">🦎</div>
+</section>
+
+<h2>Обери свій рівень</h2>
+<section class="levels">
+  <div class="level active"><strong>A1</strong><small>Principiante</small></div>
+  <div class="level"><strong>A2</strong><small>Elementare</small></div>
+  <div class="level"><strong>B1</strong><small>Intermedio</small></div>
+  <div class="level"><strong>B2</strong><small>Avanzato</small></div>
+</section>
+
+<section class="lesson" id="lezione">
+  <div class="lesson-head">
+    <div><div class="tag">A1 · LEZIONE 7</div><h2 style="margin:5px 0">Al ristorante 🍝</h2></div>
+    <span class="pill">✨ Перша тема</span>
+  </div>
+  <p>Знайомимося з лексикою, яка знадобиться в італійському ресторані.</p>
+  <div class="cards">
+    <div class="word"><div class="emoji">📖</div><h3>il menù</h3><p>меню</p><button class="listen" onclick="speak('il menù')">🔊 Слухати</button></div>
+    <div class="word"><div class="emoji">👨‍🍳</div><h3>il cameriere</h3><p>офіціант</p><button class="listen" onclick="speak('il cameriere')">🔊 Слухати</button></div>
+    <div class="word"><div class="emoji">🪑</div><h3>il tavolo</h3><p>стіл</p><button class="listen" onclick="speak('il tavolo')">🔊 Слухати</button></div>
+    <div class="word"><div class="emoji">🧾</div><h3>il conto</h3><p>рахунок</p><button class="listen" onclick="speak('il conto')">🔊 Слухати</button></div>
+    <div class="word"><div class="emoji">🍽️</div><h3>il piatto</h3><p>страва, тарілка</p><button class="listen" onclick="speak('il piatto')">🔊 Слухати</button></div>
+    <div class="word"><div class="emoji">🥛</div><h3>il bicchiere</h3><p>склянка</p><button class="listen" onclick="speak('il bicchiere')">🔊 Слухати</button></div>
+  </div>
+</section>
+</main>
+<footer>Paroliamo · Impara, gioca, parla! 💜</footer>
+<script>
+function speak(text){
+ if(!('speechSynthesis' in window)){alert('Озвучення не підтримується цим браузером.');return}
+ speechSynthesis.cancel();
+ const utterance=new SpeechSynthesisUtterance(text);
+ utterance.lang='it-IT';
+ utterance.rate=0.85;
+ speechSynthesis.speak(utterance);
+}
+</script>
+</body>
+</html>
