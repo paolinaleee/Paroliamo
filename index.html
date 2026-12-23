@@ -734,6 +734,43 @@ footer{text-align:center;padding:25px;color:#888}
   </div>
 </div>
 
+<div class="gap-box">
+  <div class="gap-heading">
+    <span class="gap-icon">✍️</span>
+    <h2>Completa la frase!</h2>
+    <p>Completa le frasi con la parola corretta.</p>
+  </div>
+
+  <div class="gap-stats">
+    <span id="gapCounter">Запитання 1 із 6</span>
+    <span id="gapScore">⭐ 0 балів</span>
+  </div>
+
+  <div class="gap-progress">
+    <div id="gapProgressFill"></div>
+  </div>
+
+  <div id="gapContent">
+    <div class="gap-emoji">📝</div>
+    <h3 id="gapSentence">Vorrei un ___ d'acqua.</h3>
+    <p id="gapTranslation" class="gap-translation"></p>
+
+    <div id="gapOptions" class="gap-options"></div>
+    <p id="gapFeedback" class="gap-feedback"></p>
+
+    <button id="gapNext" class="primary" onclick="nextGapQuestion()" disabled>
+      Наступне запитання →
+    </button>
+  </div>
+
+  <div id="gapResult" class="gap-result" style="display:none">
+    <div class="gap-icon">🏆</div>
+    <h3>Ben fatto!</h3>
+    <p id="gapFinalScore"></p>
+    <button class="primary" onclick="startGapQuiz()">🔄 Спробувати ще раз</button>
+  </div>
+</div>
+
 </section>
 </main>
 <footer>Paroliamo · Impara, gioca, parla! 💜</footer>
@@ -1334,6 +1371,171 @@ function playSound(type){
     console.log("Звуковий ефект недоступний", error);
   }
 }
+  // FILL IN THE GAPS
+
+const gapQuestions = [
+  {
+    sentence:"Vorrei un ___ d'acqua, per favore.",
+    answer:"bicchiere",
+    options:["bicchiere","tavolo","menù"],
+    translation:"Я хотів/хотіла б склянку води, будь ласка.",
+    explanation:"Un bicchiere d'acqua = склянка води."
+  },
+  {
+    sentence:"Scusi, posso vedere il ___?",
+    answer:"menù",
+    options:["conto","menù","piatto"],
+    translation:"Вибачте, можна подивитися меню?",
+    explanation:"Il menù = меню."
+  },
+  {
+    sentence:"Il ___ è molto gentile.",
+    answer:"cameriere",
+    options:["cameriere","bicchiere","tavolo"],
+    translation:"Офіціант дуже привітний.",
+    explanation:"Il cameriere = офіціант."
+  },
+  {
+    sentence:"Questo ___ è libero?",
+    answer:"tavolo",
+    options:["piatto","tavolo","conto"],
+    translation:"Цей столик вільний?",
+    explanation:"Il tavolo = стіл / столик."
+  },
+  {
+    sentence:"Il ___, per favore!",
+    answer:"conto",
+    options:["menù","conto","cameriere"],
+    translation:"Рахунок, будь ласка!",
+    explanation:"Il conto = рахунок."
+  },
+  {
+    sentence:"Questo ___ è buonissimo!",
+    answer:"piatto",
+    options:["bicchiere","piatto","tavolo"],
+    translation:"Ця страва дуже смачна!",
+    explanation:"Il piatto = страва або тарілка."
+  }
+];
+
+let currentGapQuestion = 0;
+let gapPoints = 0;
+let gapAnswered = false;
+
+function startGapQuiz(){
+  currentGapQuestion = 0;
+  gapPoints = 0;
+
+  document.getElementById("gapContent").style.display = "block";
+  document.getElementById("gapResult").style.display = "none";
+
+  showGapQuestion();
+}
+
+function showGapQuestion(){
+  const question = gapQuestions[currentGapQuestion];
+
+  gapAnswered = false;
+
+  document.getElementById("gapCounter").textContent =
+    `Запитання ${currentGapQuestion + 1} із ${gapQuestions.length}`;
+
+  document.getElementById("gapScore").textContent =
+    `⭐ ${gapPoints} балів`;
+
+  document.getElementById("gapProgressFill").style.width =
+    `${currentGapQuestion / gapQuestions.length * 100}%`;
+
+  document.getElementById("gapSentence").textContent = question.sentence;
+  document.getElementById("gapTranslation").textContent = "";
+  document.getElementById("gapFeedback").textContent = "";
+
+  const nextButton = document.getElementById("gapNext");
+  nextButton.disabled = true;
+  nextButton.textContent =
+    currentGapQuestion === gapQuestions.length - 1
+      ? "Побачити результат 🏆"
+      : "Наступне запитання →";
+
+  const optionsContainer = document.getElementById("gapOptions");
+  optionsContainer.innerHTML = "";
+
+  const shuffledOptions = [...question.options]
+    .sort(() => Math.random() - 0.5);
+
+  shuffledOptions.forEach(option => {
+    const button = document.createElement("button");
+
+    button.className = "gap-option";
+    button.textContent = option;
+
+    button.onclick = () => checkGapAnswer(button, option);
+
+    optionsContainer.appendChild(button);
+  });
+}
+
+function checkGapAnswer(button, answer){
+  if(gapAnswered) return;
+
+  gapAnswered = true;
+
+  const question = gapQuestions[currentGapQuestion];
+  const buttons = document.querySelectorAll(".gap-option");
+
+  buttons.forEach(optionButton => {
+    optionButton.disabled = true;
+
+    if(optionButton.textContent === question.answer){
+      optionButton.classList.add("correct");
+    }
+  });
+
+  if(answer === question.answer){
+    gapPoints++;
+    playSound("correct");
+
+    document.getElementById("gapFeedback").textContent =
+      "🎉 Bravissima! " + question.explanation;
+  } else {
+    button.classList.add("wrong");
+    playSound("wrong");
+
+    document.getElementById("gapFeedback").textContent =
+      "😊 Не зовсім! " + question.explanation;
+  }
+
+  document.getElementById("gapScore").textContent =
+    `⭐ ${gapPoints} балів`;
+
+  document.getElementById("gapTranslation").textContent =
+    question.translation;
+
+  document.getElementById("gapNext").disabled = false;
+}
+
+function nextGapQuestion(){
+  if(!gapAnswered) return;
+
+  if(currentGapQuestion < gapQuestions.length - 1){
+    currentGapQuestion++;
+    showGapQuestion();
+  } else {
+    finishGapQuiz();
+  }
+}
+
+function finishGapQuiz(){
+  document.getElementById("gapContent").style.display = "none";
+  document.getElementById("gapResult").style.display = "block";
+
+  document.getElementById("gapProgressFill").style.width = "100%";
+
+  document.getElementById("gapFinalScore").textContent =
+    `Твій результат: ${gapPoints} із ${gapQuestions.length} правильних відповідей!`;
+}
+
+startGapQuiz();
   function speak(text){
   if(!('speechSynthesis' in window)){
     alert('Озвучення не підтримується цим браузером.');
