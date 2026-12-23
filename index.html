@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="uk">
 <head>
@@ -8,1786 +7,322 @@
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
 :root{--purple:#7655d9;--light:#f3efff;--green:#b8e8bd;--ink:#292541;--orange:#ffb66d}
-*{box-sizing:border-box}
-body{margin:0;background:#faf9ff;color:var(--ink);font-family:Nunito,sans-serif}
-header{padding:20px 7%;display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:27px;font-weight:900;color:var(--purple)}
-.logo span{color:#65b77c}
-.login{border:0;background:var(--light);color:var(--purple);padding:11px 20px;border-radius:18px;font-weight:800}
-main{max-width:1100px;margin:auto;padding:25px 6% 70px}
-.hero{background:linear-gradient(120deg,#e9e2ff,#e2f6e5);border-radius:30px;padding:38px;display:flex;align-items:center;justify-content:space-between;gap:20px}
-.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.12;margin:0 0 15px}
-.hero p{font-size:17px;max-width:470px;line-height:1.6}
-.mascot{font-size:100px;background:#fff9;border-radius:50%;width:175px;height:175px;display:grid;place-items:center;flex-shrink:0}
-.tag{color:var(--purple);font-weight:900;letter-spacing:1px}
-h2{font-size:25px;margin:38px 0 16px}
-.levels{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.level{padding:20px 12px;border-radius:22px;background:white;border:2px solid #eee9ff;text-align:center}
-.level strong{display:block;font-size:25px;color:var(--purple)}
-.level small{color:#777}
-.level.active{background:#f0ebff;border-color:var(--purple)}
-.lesson{background:white;border-radius:25px;padding:25px;margin-top:20px;box-shadow:0 8px 30px #4030800d}
-.lesson-head{display:flex;justify-content:space-between;gap:12px;align-items:center}
-.pill{background:#e9f7e9;color:#39844c;border-radius:30px;padding:7px 13px;font-size:13px;font-weight:900}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:18px}
-
-.word{background:#faf8ff;border-radius:18px;padding:17px;text-align:center}
-.word .emoji{font-size:32px}
-.word h3{margin:7px 0 2px;font-size:20px}
-.word p{margin:3px;color:#777}
-
-.flashcard{height:245px;padding:0;background:transparent;perspective:1000px;cursor:pointer}
-.card-inner{position:relative;width:100%;height:100%;transition:transform .65s;transform-style:preserve-3d}
-.flashcard.flipped .card-inner{transform:rotateY(180deg)}
-.card-front,.card-back{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;padding:17px;display:flex;flex-direction:column;align-items:center;justify-content:center;box-sizing:border-box}
-.card-front{background:#faf8ff}
-.card-back{background:#eee8ff;transform:rotateY(180deg)}
-.card-back h3{color:var(--purple);margin:5px}
-.card-back p{margin:5px;color:#555}
-.flashcard .listen{cursor:pointer}
-
-button{cursor:pointer;font-family:inherit}
-.listen{border:0;background:#eae3ff;color:var(--purple);padding:9px 15px;border-radius:14px;font-weight:900;margin-top:9px}
-.primary{border:0;background:var(--purple);color:white;padding:14px 23px;border-radius:16px;font-size:16px;font-weight:900}
-footer{text-align:center;padding:25px;color:#888}
-@media(max-width:650px){.hero{padding:25px;flex-direction:column-reverse;align-items:flex-start}.mascot{width:105px;height:105px;font-size:65px;align-self:center}.levels{grid-template-columns:repeat(2,1fr)}.cards{grid-template-columns:1fr 1fr}header{padding:17px 5%}.lesson-head{align-items:flex-start;flex-direction:column}}
-  .study-box{max-width:520px;margin:25px auto}
-.progress-info{display:flex;justify-content:space-between;font-weight:800;color:var(--purple);margin-bottom:8px}
-.progress-track{height:10px;background:#eee8ff;border-radius:20px;overflow:hidden;margin-bottom:20px}
-.progress-fill{height:100%;width:17%;background:var(--purple);border-radius:20px;transition:width .35s}
-.study-box .cards{display:block}
-.study-controls{display:flex;justify-content:space-between;gap:12px;margin-top:18px}
-.nav-button{border:0;border-radius:14px;padding:12px 17px;background:#eae3ff;color:var(--purple);font-weight:800;font-family:inherit;cursor:pointer}
-.next-button{background:var(--purple);color:white}
-.nav-button:disabled{opacity:.4;cursor:not-allowed}
-
-/* MATCHING GAME */
-
-.game-box{
-  max-width:760px;
-  margin:45px auto 25px;
-  padding:25px;
-  background:#faf8ff;
-  border:1px solid #eee8ff;
-  border-radius:24px;
-  text-align:center;
-}
-
-.game-heading h2{
-  color:var(--purple);
-  margin:8px 0;
-  font-size:25px;
-}
-
-.game-heading p{
-  color:#777;
-  margin:5px 0 22px;
-}
-
-.game-icon{
-  font-size:38px;
-}
-
-.game-stats{
-  display:flex;
-  justify-content:center;
-  gap:35px;
-  margin:20px 0 15px;
-}
-
-.game-stat{
-  display:flex;
-  flex-direction:column;
-  gap:4px;
-}
-
-.stat-number{
-  font-size:23px;
-  font-weight:900;
-  color:var(--purple);
-}
-
-.stat-label{
-  font-size:13px;
-  color:#888;
-}
-
-.game-progress{
-  height:9px;
-  background:#eee8ff;
-  border-radius:20px;
-  overflow:hidden;
-  margin-bottom:22px;
-}
-
-#gameProgressFill{
-  height:100%;
-  width:0%;
-  background:var(--purple);
-  border-radius:20px;
-  transition:width .35s;
-}
-
-.matching-game{
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:12px;
-}
-
-.match-card{
-  min-height:85px;
-  padding:12px 8px;
-  border:2px solid #e8e0ff;
-  border-radius:16px;
-  background:white;
-  color:#51416f;
-  font-family:inherit;
-  font-size:16px;
-  font-weight:800;
-  cursor:pointer;
-  transition:all .2s;
-  overflow-wrap:anywhere;
-}
-
-.match-card:hover{
-  border-color:var(--purple);
-  transform:translateY(-2px);
-}
-
-.match-card.selected{
-  background:#eee8ff;
-  border-color:var(--purple);
-  color:var(--purple);
-}
-
-.match-card.correct{
-  background:#e1f7e9;
-  border-color:#62c78a;
-  color:#287c48;
-  opacity:.65;
-  cursor:default;
-}
-
-.match-card.wrong{
-  background:#ffe7e7;
-  border-color:#ed8585;
-  color:#b83c3c;
-}
-
-.match-card:disabled{
-  cursor:default;
-}
-
-.game-message{
-  min-height:28px;
-  margin:20px 0 14px;
-  color:#6b568d;
-  font-weight:700;
-}
-
-.game-restart{
-  margin-top:5px;
-}
-
-@media(max-width:600px){
-  .game-box{
-    padding:16px;
-    margin:30px auto;
-  }
-
-  .matching-game{
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:9px;
-  }
-
-  .match-card{
-    min-height:75px;
-    font-size:14px;
-  }
-
-  .game-stats{
-    gap:25px;
-  }
-}
-
-/* QUIZ GAME */
-
-.quiz-box{
-  max-width:760px;
-  margin:35px auto 25px;
-  padding:25px;
-  background:#f4fbf8;
-  border:1px solid #dff1e9;
-  border-radius:24px;
-  text-align:center;
-}
-
-.quiz-heading h2{
-  color:var(--purple);
-  margin:8px 0;
-  font-size:25px;
-}
-
-.quiz-heading p{
-  color:#777;
-  margin:5px 0 22px;
-}
-
-.quiz-icon{
-  font-size:38px;
-}
-
-.quiz-stats{
-  display:flex;
-  justify-content:space-between;
-  gap:10px;
-  margin:20px 0 12px;
-  color:var(--purple);
-  font-weight:800;
-}
-
-.quiz-progress{
-  height:9px;
-  background:#e3eee9;
-  border-radius:20px;
-  overflow:hidden;
-  margin-bottom:22px;
-}
-
-#quizProgressFill{
-  height:100%;
-  width:0%;
-  background:#70c9a0;
-  border-radius:20px;
-  transition:width .35s;
-}
-
-.quiz-emoji{
-  font-size:65px;
-  margin:15px 0;
-}
-
-.quiz-box h3{
-  color:#51416f;
-  font-size:20px;
-  margin:12px 0 20px;
-}
-
-.quiz-options{
-  display:grid;
-  grid-template-columns:1fr;
-  gap:11px;
-  max-width:480px;
-  margin:0 auto;
-}
-
-.quiz-option{
-  padding:15px;
-  border:2px solid #e8e0ff;
-  border-radius:15px;
-  background:white;
-  color:#51416f;
-  font-family:inherit;
-  font-size:16px;
-  font-weight:800;
-  cursor:pointer;
-  transition:all .2s;
-}
-
-.quiz-option:hover:not(:disabled){
-  border-color:var(--purple);
-  transform:translateY(-2px);
-}
-
-.quiz-option.correct{
-  background:#e1f7e9;
-  border-color:#62c78a;
-  color:#287c48;
-}
-
-.quiz-option.wrong{
-  background:#ffe7e7;
-  border-color:#ed8585;
-  color:#b83c3c;
-}
-
-.quiz-option:disabled{
-  cursor:default;
-}
-
-.quiz-feedback{
-  min-height:28px;
-  margin:17px 0;
-  font-weight:800;
-  color:#6b568d;
-}
-
-#quizNext{
-  margin-top:5px;
-}
-
-#quizNext:disabled{
-  opacity:.45;
-  cursor:not-allowed;
-}
-
-.quiz-result{
-  padding:20px 5px;
-}
-
-.quiz-result h3{
-  color:var(--purple);
-  font-size:27px;
-}
-
-.quiz-result p{
-  font-size:19px;
-  color:#66547f;
-  margin:20px 0;
-}
-
-@media(max-width:600px){
-  .quiz-box{
-    padding:16px;
-    margin:25px auto;
-  }
-
-  .quiz-heading h2{
-    font-size:22px;
-  }
-
-  .quiz-emoji{
-    font-size:55px;
-  }
-
-  .quiz-box h3{
-    font-size:18px;
-  }
-
-  .quiz-option{
-    font-size:15px;
-    padding:13px;
-  }
-
-  .quiz-stats{
-    font-size:13px;
-  }
-}
-/* AUDIO QUIZ */
-
-.audio-box{
-  max-width:760px;
-  margin:35px auto 25px;
-  padding:25px;
-  background:#fff9f3;
-  border:1px solid #f5e8dc;
-  border-radius:24px;
-  text-align:center;
-}
-
-.audio-heading h2{
-  color:var(--purple);
-  margin:8px 0;
-  font-size:25px;
-}
-
-.audio-heading p{
-  color:#777;
-  margin:5px 0 22px;
-}
-
-.audio-icon{
-  font-size:38px;
-}
-
-.audio-stats{
-  display:flex;
-  justify-content:space-between;
-  gap:10px;
-  margin:20px 0 12px;
-  color:var(--purple);
-  font-weight:800;
-}
-
-.audio-progress{
-  height:9px;
-  background:#f0e6dc;
-  border-radius:20px;
-  overflow:hidden;
-  margin-bottom:22px;
-}
-
-#audioProgressFill{
-  height:100%;
-  width:0%;
-  background:#e6ad7b;
-  border-radius:20px;
-  transition:width .35s;
-}
-
-.audio-player{
-  margin:25px 0;
-}
-
-.audio-play{
-  border:0;
-  border-radius:18px;
-  padding:20px 30px;
-  background:var(--purple);
-  color:white;
-  font-family:inherit;
-  font-size:18px;
-  font-weight:800;
-  cursor:pointer;
-  transition:transform .2s;
-}
-
-.audio-play:hover{
-  transform:scale(1.04);
-}
-
-.audio-player p{
-  color:#999;
-  font-size:13px;
-  margin-top:10px;
-}
-
-.audio-box h3{
-  color:#51416f;
-  font-size:20px;
-  margin:20px 0;
-}
-
-.audio-options{
-  display:grid;
-  grid-template-columns:1fr;
-  gap:11px;
-  max-width:480px;
-  margin:0 auto;
-}
-
-.audio-option{
-  padding:15px;
-  border:2px solid #f0e1d4;
-  border-radius:15px;
-  background:white;
-  color:#51416f;
-  font-family:inherit;
-  font-size:16px;
-  font-weight:800;
-  cursor:pointer;
-  transition:all .2s;
-}
-
-.audio-option:hover:not(:disabled){
-  border-color:var(--purple);
-  transform:translateY(-2px);
-}
-
-.audio-option.correct{
-  background:#e1f7e9;
-  border-color:#62c78a;
-  color:#287c48;
-}
-
-.audio-option.wrong{
-  background:#ffe7e7;
-  border-color:#ed8585;
-  color:#b83c3c;
-}
-
-.audio-option:disabled{
-  cursor:default;
-}
-
-.audio-feedback{
-  min-height:28px;
-  margin:17px 0;
-  font-weight:800;
-  color:#6b568d;
-}
-
-#audioNext:disabled{
-  opacity:.45;
-  cursor:not-allowed;
-}
-
-.audio-result{
-  padding:20px 5px;
-}
-
-.audio-result h3{
-  color:var(--purple);
-  font-size:27px;
-}
-
-.audio-result p{
-  font-size:19px;
-  color:#66547f;
-  margin:20px 0;
-}
-
-@media(max-width:600px){
-  .audio-box{
-    padding:16px;
-    margin:25px auto;
-  }
-
-  .audio-heading h2{
-    font-size:22px;
-  }
-
-  .audio-box h3{
-    font-size:18px;
-  }
-
-  .audio-play{
-    font-size:16px;
-    padding:17px 22px;
-  }
-
-  .audio-option{
-    font-size:15px;
-    padding:13px;
-  }
-
-  .audio-stats{
-    font-size:13px;
-  }
-}
-/* FILL IN THE GAPS */
-
-.gap-box{
-  max-width:760px;
-  margin:35px auto 25px;
-  padding:25px;
-  background:#f4fbf8;
-  border:1px solid #dff1e9;
-  border-radius:24px;
-  text-align:center;
-}
-
-.gap-heading h2{
-  color:var(--purple);
-  margin:8px 0;
-  font-size:25px;
-}
-
-.gap-heading p{
-  color:#777;
-  margin:5px 0 22px;
-}
-
-.gap-icon{
-  font-size:38px;
-}
-
-.gap-stats{
-  display:flex;
-  justify-content:space-between;
-  gap:10px;
-  margin:20px 0 12px;
-  color:var(--purple);
-  font-weight:800;
-}
-
-.gap-progress{
-  height:9px;
-  background:#e3eee9;
-  border-radius:20px;
-  overflow:hidden;
-  margin-bottom:22px;
-}
-
-#gapProgressFill{
-  height:100%;
-  width:0%;
-  background:#70c9a0;
-  border-radius:20px;
-  transition:width .35s;
-}
-
-.gap-emoji{
-  font-size:55px;
-  margin:15px 0;
-}
-
-.gap-box h3{
-  color:#51416f;
-  font-size:20px;
-  margin:12px 0 18px;
-}
-
-.gap-hint{
-  display:inline-block;
-  margin:5px auto 15px;
-  padding:11px 20px;
-  border:2px solid #d9d0f2;
-  border-radius:14px;
-  background:white;
-  color:#7254a5;
-  font-family:inherit;
-  font-size:15px;
-  font-weight:800;
-  cursor:pointer;
-}
-
-.gap-hint:hover{
-  background:#f0eaff;
-  transform:translateY(-2px);
-}
-
-.gap-hint-text{
-  max-width:480px;
-  margin:0 auto 18px;
-  padding:13px 16px;
-  border:2px solid #c8b8ee;
-  border-radius:14px;
-  background:#f0eaff;
-  color:#62468e;
-  font-weight:700;
-  line-height:1.5;
-}
-
-.gap-translation{
-  min-height:24px;
-  color:#8a7b9f;
-  margin:0 0 18px;
-}
-
-.gap-options{
-  display:grid;
-  grid-template-columns:1fr;
-  gap:11px;
-  max-width:480px;
-  margin:0 auto;
-}
-
-.gap-option{
-  padding:15px;
-  border:2px solid #e8e0ff;
-  border-radius:15px;
-  background:white;
-  color:#51416f;
-  font-family:inherit;
-  font-size:16px;
-  font-weight:800;
-  cursor:pointer;
-  transition:all .2s;
-}
-
-.gap-option:hover:not(:disabled){
-  border-color:var(--purple);
-  transform:translateY(-2px);
-}
-
-.gap-option.correct{
-  background:#e1f7e9;
-  border-color:#62c78a;
-  color:#287c48;
-}
-
-.gap-option.wrong{
-  background:#ffe7e7;
-  border-color:#ed8585;
-  color:#b83c3c;
-}
-
-.gap-option:disabled{
-  cursor:default;
-}
-
-.gap-feedback{
-  min-height:28px;
-  margin:17px 0;
-  font-weight:800;
-  color:#6b568d;
-}
-
-#gapNext:disabled{
-  opacity:.45;
-  cursor:not-allowed;
-}
-
-.gap-result{
-  padding:20px 5px;
-}
-
-.gap-result h3{
-  color:var(--purple);
-  font-size:27px;
-}
-
-.gap-result p{
-  font-size:19px;
-  color:#66547f;
-  margin:20px 0;
-}
-
-@media(max-width:600px){
-  .gap-box{
-    padding:16px;
-    margin:25px auto;
-  }
-
-  .gap-heading h2{
-    font-size:22px;
-  }
-
-  .gap-box h3{
-    font-size:18px;
-  }
-
-  .gap-option{
-    font-size:15px;
-    padding:13px;
-  }
-
-  .gap-stats{
-    font-size:13px;
-  }
-}
+*{box-sizing:border-box}body{margin:0;background:#faf9ff;color:var(--ink);font-family:Nunito,sans-serif}
+header{padding:20px 7%;display:flex;justify-content:space-between;align-items:center}.logo{font-size:27px;font-weight:900;color:var(--purple)}.logo span{color:#65b77c}.login{border:0;background:var(--light);color:var(--purple);padding:11px 20px;border-radius:18px;font-weight:800}
+main{max-width:1100px;margin:auto;padding:25px 6% 70px}.hero{background:linear-gradient(120deg,#e9e2ff,#e2f6e5);border-radius:30px;padding:38px;display:flex;align-items:center;justify-content:space-between;gap:20px}.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.12;margin:0 0 15px}.hero p{font-size:17px;max-width:470px;line-height:1.6}.mascot{font-size:100px;background:#fff9;border-radius:50%;width:175px;height:175px;display:grid;place-items:center;flex-shrink:0}.tag{color:var(--purple);font-weight:900;letter-spacing:1px}h2{font-size:25px;margin:38px 0 16px}
+.levels{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.level{padding:20px 12px;border-radius:22px;background:white;border:2px solid #eee9ff;text-align:center}.level strong{display:block;font-size:25px;color:var(--purple)}.level small{color:#777}.level.active{background:#f0ebff;border-color:var(--purple)}
+.lesson{background:white;border-radius:25px;padding:25px;margin-top:20px;box-shadow:0 8px 30px #4030800d}.lesson-head{display:flex;justify-content:space-between;gap:12px;align-items:center}.pill{background:#e9f7e9;color:#39844c;border-radius:30px;padding:7px 13px;font-size:13px;font-weight:900}
+.study-box{max-width:520px;margin:25px auto}.progress-info{display:flex;justify-content:space-between;font-weight:800;color:var(--purple);margin-bottom:8px}.progress-track{height:10px;background:#eee8ff;border-radius:20px;overflow:hidden;margin-bottom:20px}.progress-fill{height:100%;width:0;background:var(--purple);border-radius:20px;transition:width .35s}.flashcard{height:245px;padding:0;background:transparent;perspective:1000px;cursor:pointer}.card-inner{position:relative;width:100%;height:100%;transition:transform .65s;transform-style:preserve-3d}.flashcard.flipped .card-inner{transform:rotateY(180deg)}.card-front,.card-back{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;padding:17px;display:flex;flex-direction:column;align-items:center;justify-content:center}.card-front{background:#faf8ff}.card-back{background:#eee8ff;transform:rotateY(180deg)}.card-back h3{color:var(--purple);margin:5px}.card-back p{margin:5px;color:#555}.emoji{font-size:32px}.flashcard .emoji{font-size:48px}.flashcard h3{margin:7px 0 2px;font-size:24px}.flashcard p{margin:5px;color:#777}.listen{border:0;background:#eae3ff;color:var(--purple);padding:9px 15px;border-radius:14px;font-weight:900;margin-top:9px}.study-controls{display:flex;justify-content:space-between;gap:12px;margin-top:18px}.nav-button{border:0;border-radius:14px;padding:12px 17px;background:#eae3ff;color:var(--purple);font-weight:800;font-family:inherit}.next-button{background:var(--purple);color:white}.nav-button:disabled{opacity:.4;cursor:not-allowed}
+button{cursor:pointer;font-family:inherit}.primary{border:0;background:var(--purple);color:white;padding:14px 23px;border-radius:16px;font-size:16px;font-weight:900}.game-box,.quiz-box,.audio-box,.gap-box{max-width:760px;margin:35px auto 25px;padding:25px;border-radius:24px;text-align:center}.game-box{background:#faf8ff;border:1px solid #eee8ff}.quiz-box,.gap-box{background:#f4fbf8;border:1px solid #dff1e9}.audio-box{background:#fff9f3;border:1px solid #f5e8dc}.game-heading h2,.quiz-heading h2,.audio-heading h2,.gap-heading h2{color:var(--purple);margin:8px 0;font-size:25px}.game-heading p,.quiz-heading p,.audio-heading p,.gap-heading p{color:#777;margin:5px 0 22px}.game-icon,.quiz-icon,.audio-icon,.gap-icon{font-size:38px}.game-stats{display:flex;justify-content:center;gap:35px;margin:20px 0 15px}.game-stat{display:flex;flex-direction:column;gap:4px}.stat-number{font-size:23px;font-weight:900;color:var(--purple)}.stat-label{font-size:13px;color:#888}.game-progress,.quiz-progress,.audio-progress,.gap-progress{height:9px;background:#eee8ff;border-radius:20px;overflow:hidden;margin:0 0 22px}.quiz-progress{background:#e3eee9}.audio-progress{background:#f0e6dc}.game-progress>div,.quiz-progress>div,.audio-progress>div,.gap-progress>div{height:100%;width:0;background:var(--purple);border-radius:20px;transition:width .35s}.quiz-progress>div,.gap-progress>div{background:#70c9a0}.audio-progress>div{background:#e6ad7b}.matching-game{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.match-card,.quiz-option,.audio-option,.gap-option{padding:15px;border:2px solid #e8e0ff;border-radius:15px;background:white;color:#51416f;font-family:inherit;font-size:16px;font-weight:800;transition:all .2s;overflow-wrap:anywhere}.match-card{min-height:85px;padding:12px 8px}.match-card:hover,.quiz-option:hover:not(:disabled),.audio-option:hover:not(:disabled),.gap-option:hover:not(:disabled){border-color:var(--purple);transform:translateY(-2px)}.match-card.selected{background:#eee8ff;border-color:var(--purple);color:var(--purple)}.match-card.correct,.quiz-option.correct,.audio-option.correct,.gap-option.correct{background:#e1f7e9;border-color:#62c78a;color:#287c48}.match-card.correct{opacity:.65}.match-card.wrong,.quiz-option.wrong,.audio-option.wrong,.gap-option.wrong{background:#ffe7e7;border-color:#ed8585;color:#b83c3c}.game-message,.quiz-feedback,.audio-feedback,.gap-feedback{min-height:28px;margin:17px 0;font-weight:800;color:#6b568d}.game-restart{margin-top:5px}.quiz-stats,.audio-stats,.gap-stats{display:flex;justify-content:space-between;gap:10px;margin:20px 0 12px;color:var(--purple);font-weight:800}.quiz-emoji,.gap-emoji{font-size:60px;margin:15px 0}.quiz-box h3,.audio-box h3,.gap-box h3{color:#51416f;font-size:20px;margin:12px 0 20px}.quiz-options,.audio-options,.gap-options{display:grid;grid-template-columns:1fr;gap:11px;max-width:480px;margin:0 auto}.quiz-result,.audio-result,.gap-result{padding:20px 5px}.quiz-result h3,.audio-result h3,.gap-result h3{color:var(--purple);font-size:27px}.quiz-result p,.audio-result p,.gap-result p{font-size:19px;color:#66547f;margin:20px 0}.audio-player{margin:25px 0}.audio-play{border:0;border-radius:18px;padding:20px 30px;background:var(--purple);color:white;font-family:inherit;font-size:18px;font-weight:800}.audio-player p{color:#999;font-size:13px;margin-top:10px}.gap-hint{display:inline-block;margin:5px auto 15px;padding:11px 20px;border:2px solid #d9d0f2;border-radius:14px;background:white;color:#7254a5;font-family:inherit;font-size:15px;font-weight:800}.gap-hint-text{max-width:480px;margin:0 auto 18px;padding:13px 16px;border:2px solid #c8b8ee;border-radius:14px;background:#f0eaff;color:#62468e;font-weight:700;line-height:1.5}.gap-translation{min-height:24px;color:#8a7b9f;margin:0 0 18px}#quizNext:disabled,#audioNext:disabled,#gapNext:disabled{opacity:.45;cursor:not-allowed}footer{text-align:center;padding:25px;color:#888}
+@media(max-width:650px){.hero{padding:25px;flex-direction:column-reverse;align-items:flex-start}.mascot{width:105px;height:105px;font-size:65px;align-self:center}.levels{grid-template-columns:repeat(2,1fr)}header{padding:17px 5%}.lesson-head{align-items:flex-start;flex-direction:column}}
+@media(max-width:600px){.game-box,.quiz-box,.audio-box,.gap-box{padding:16px;margin:25px auto}.matching-game{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.match-card{min-height:75px;font-size:14px}.game-stats{gap:25px}.quiz-heading h2,.audio-heading h2,.gap-heading h2{font-size:22px}.quiz-emoji{font-size:55px}.quiz-box h3,.audio-box h3,.gap-box h3{font-size:18px}.quiz-option,.audio-option,.gap-option{font-size:15px;padding:13px}.quiz-stats,.audio-stats,.gap-stats{font-size:13px}.audio-play{font-size:16px;padding:17px 22px}}
 </style>
 </head>
 <body>
-<header>
-  <div class="logo">paro<span>l</span>iamo 🇮🇹</div>
-  <button class="login" onclick="alert('Особистий кабінет учня додамо на наступному етапі!')">Мій кабінет ↗</button>
-</header>
+<header><div class="logo">paro<span>l</span>iamo 🇮🇹</div><button class="login" onclick="alert('Особистий кабінет учня додамо на наступному етапі!')">Мій кабінет ↗</button></header>
 <main>
-<section class="hero">
-  <div>
-    <div class="tag">BENVENUTI SU PAROLIAMO!</div>
-    <h1>Італійська —<br>слово за словом 💜</h1>
-    <p>Вивчай нові слова, тренуй пам'ять, грай та відкривай для себе красу італійської мови!</p>
-    <button class="primary" onclick="document.getElementById('lezione').scrollIntoView({behavior:'smooth'})">Почати навчання →</button>
-  </div>
-  <div class="mascot" aria-label="Талісман Paroliamo">🦎</div>
-</section>
-
-<h2>Обери свій рівень</h2>
-<section class="levels">
-  <div class="level active"><strong>A1</strong><small>Principiante</small></div>
-  <div class="level"><strong>A2</strong><small>Elementare</small></div>
-  <div class="level"><strong>B1</strong><small>Intermedio</small></div>
-  <div class="level"><strong>B2</strong><small>Avanzato</small></div>
-</section>
-
-<section class="lesson" id="lezione">
-  <div class="lesson-head">
-    <div><div class="tag">A1 · LEZIONE 7</div><h2 style="margin:5px 0">Al ristorante 🍝</h2></div>
-    <span class="pill">✨ Перша тема</span>
-  </div>
-  <p>Знайомимося з лексикою, яка знадобиться в італійському ресторані.</p>
- 
-
-<div class="study-box">
-  <div class="progress-info">
-    <span id="cardCounter">Картка 1 із 6</span>
-    <span id="cardPercent">17%</span>
-  </div>
-  <div class="progress-track">
-    <div id="cardProgress" class="progress-fill"></div>
-  </div>
-
-  <div class="cards">
-    <div class="word flashcard" id="studyCard" onclick="this.classList.toggle('flipped')">
-      <div class="card-inner">
-        <div class="card-front">
-          <div class="emoji" id="cardEmoji">📖</div>
-          <h3 id="cardWord">il menù</h3>
-          <p>Натисни, щоб побачити відповідь</p>
-          <button class="listen" onclick="event.stopPropagation();speak(document.getElementById('cardWord').textContent)">🔊 Слухати</button>
-        </div>
-        <div class="card-back">
-          <h3 id="backWord">il menù</h3>
-          <p id="cardTranslation">меню</p>
-          <p id="cardPlural"><b>Множина:</b> i menù</p>
-          <p id="cardExample"><i>Posso vedere il menù?</i></p>
-          <button class="listen" onclick="event.stopPropagation();speak(document.getElementById('cardExample').textContent)">🔊 Приклад</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="study-controls">
-    <button class="nav-button" id="prevCard" onclick="changeCard(-1)" disabled>← Назад</button>
-    <button class="nav-button next-button" id="nextCard" onclick="changeCard(1)">Наступне слово →</button>
-  </div>
-</div>
-  
-<div class="game-box">
-  <div class="game-heading">
-    <span class="game-icon">🎯</span>
-    <h2>Trova la coppia!</h2>
-    <p>Abbina le parole italiane alle traduzioni ucraine.</p>
-  </div>
-
-  <div class="game-stats">
-    <div class="game-stat">
-      <span class="stat-number" id="pairsFound">0/6</span>
-      <span class="stat-label">Знайдено пар</span>
-    </div>
-    <div class="game-stat">
-      <span class="stat-number" id="mistakes">0</span>
-      <span class="stat-label">Помилки</span>
-    </div>
-  </div>
-
-  <div class="game-progress">
-    <div id="gameProgressFill"></div>
-  </div>
-
-  <div class="matching-game" id="matchingGame"></div>
-
-  <div id="gameMessage" class="game-message">
-    Обери італійське слово та відповідний переклад!
-  </div>
-
-  <button class="primary game-restart" onclick="startMatchingGame()">
-    🔄 Почати знову
-  </button>
-</div>
-
-<div class="quiz-box">
-  <div class="quiz-heading">
-    <span class="quiz-icon">🧠</span>
-    <h2>Indovina la parola!</h2>
-    <p>Leggi la domanda e scegli la risposta corretta.</p>
-  </div>
-
-  <div class="quiz-stats">
-    <span id="quizCounter">Запитання 1 із 6</span>
-    <span id="quizScore">⭐ 0 балів</span>
-  </div>
-
-  <div class="quiz-progress">
-    <div id="quizProgressFill"></div>
-  </div>
-
-  <div id="quizContent">
-    <div class="quiz-emoji" id="quizEmoji">🍽️</div>
-    <h3 id="quizQuestion">Як італійською буде «меню»?</h3>
-    <div class="quiz-options" id="quizOptions"></div>
-    <p id="quizFeedback" class="quiz-feedback"></p>
-    <button id="quizNext" class="primary" onclick="nextQuizQuestion()" disabled>
-      Наступне запитання →
-    </button>
-  </div>
-
-  <div id="quizResult" class="quiz-result" style="display:none">
-    <div class="quiz-emoji">🏆</div>
-    <h3>Complimenti!</h3>
-    <p id="quizFinalScore"></p>
-    <button class="primary" onclick="startQuiz()">🔄 Спробувати ще раз</button>
-  </div>
-</div>
-  </div>
-</div>
-
-<div class="audio-box">
-  <div class="audio-heading">
-    <span class="audio-icon">🎧</span>
-    <h2>Ascolta e scegli!</h2>
-    <p>Ascolta la parola italiana e scegli la traduzione corretta.</p>
-  </div>
-
-  <div class="audio-stats">
-    <span id="audioCounter">Запитання 1 із 6</span>
-    <span id="audioScore">⭐ 0 балів</span>
-  </div>
-
-  <div class="audio-progress">
-    <div id="audioProgressFill"></div>
-  </div>
-
-  <div id="audioContent">
-    <div class="audio-player">
-      <button type="button" class="audio-play" onclick="playAudioWord()">
-        🔊 Прослухати слово
-      </button>
-      <p>Натисни, щоб прослухати ще раз</p>
-    </div>
-
-    <h3>Обери правильний переклад</h3>
-    <div id="audioOptions" class="audio-options"></div>
-    <p id="audioFeedback" class="audio-feedback"></p>
-
-    <button id="audioNext" class="primary" onclick="nextAudioQuestion()" disabled>
-      Наступне запитання →
-    </button>
-  </div>
-
-  <div id="audioResult" class="audio-result" style="display:none">
-    <div class="audio-icon">🏆</div>
-    <h3>Ottimo ascolto!</h3>
-    <p id="audioFinalScore"></p>
-    <button class="primary" onclick="startAudioQuiz()">🔄 Спробувати ще раз</button>
-  </div>
-</div>
-
-<div class="gap-box">
-  <div class="gap-heading">
-    <span class="gap-icon">✍️</span>
-    <h2>Completa la frase!</h2>
-    <p>Completa le frasi con la parola corretta.</p>
-  </div>
-
-  <div class="gap-stats">
-    <span id="gapCounter">Запитання 1 із 6</span>
-    <span id="gapScore">⭐ 0 балів</span>
-  </div>
-
-  <div class="gap-progress">
-    <div id="gapProgressFill"></div>
-  </div>
-
-  <div id="gapContent">
-    <div class="gap-emoji">📝</div>
-<h3 id="gapSentence">Vorrei un ___ d'acqua.</h3>
-
-<button id="gapHint" class="gap-hint" onclick="showGapHint()">
-  💡 Показати підказку
-</button>
-
-<p id="gapHintText" class="gap-hint-text" style="display:none"></p>
-
-<p id="gapTranslation" class="gap-translation"></p>
-
-    <div id="gapOptions" class="gap-options"></div>
-    <p id="gapFeedback" class="gap-feedback"></p>
-
-    <button id="gapNext" class="primary" onclick="nextGapQuestion()" disabled>
-      Наступне запитання →
-    </button>
-  </div>
-
-  <div id="gapResult" class="gap-result" style="display:none">
-    <div class="gap-icon">🏆</div>
-    <h3>Ben fatto!</h3>
-    <p id="gapFinalScore"></p>
-    <button class="primary" onclick="startGapQuiz()">🔄 Спробувати ще раз</button>
-  </div>
-</div>
-
-</section>
-</main>
-<footer>Paroliamo · Impara, gioca, parla! 💜</footer>
-
-
+<section class="hero"><div><div class="tag">BENVENUTI SU PAROLIAMO!</div><h1>Італійська —<br>слово за словом 💜</h1><p>Вивчай нові слова, тренуй пам'ять, грай та відкривай для себе красу італійської мови!</p><button class="primary" onclick="document.getElementById('lezione').scrollIntoView({behavior:'smooth'})">Почати навчання →</button></div><div class="mascot" aria-label="Талісман Paroliamo">🦎</div></section>
+<h2>Обери свій рівень</h2><section class="levels"><div class="level active"><strong>A1</strong><small>Principiante</small></div><div class="level"><strong>A2</strong><small>Elementare</small></div><div class="level"><strong>B1</strong><small>Intermedio</small></div><div class="level"><strong>B2</strong><small>Avanzato</small></div></section>
+<section class="lesson" id="lezione"><div class="lesson-head"><div><div class="tag">A1 · LEZIONE 7</div><h2 style="margin:5px 0">Al ristorante 🍝</h2></div><span class="pill">✨ Перша тема</span></div><p>Знайомимося з лексикою, яка знадобиться в італійському ресторані.</p>
+<div class="study-box"><div class="progress-info"><span id="cardCounter">Картка 1</span><span id="cardPercent">0%</span></div><div class="progress-track"><div id="cardProgress" class="progress-fill"></div></div><div class="flashcard" id="studyCard" onclick="this.classList.toggle('flipped')"><div class="card-inner"><div class="card-front"><div class="emoji" id="cardEmoji">📖</div><h3 id="cardWord">il menù</h3><p>Натисни, щоб побачити відповідь</p><button class="listen" onclick="event.stopPropagation();speak(document.getElementById('cardWord').textContent)">🔊 Слухати</button></div><div class="card-back"><h3 id="backWord">il menù</h3><p id="cardTranslation">меню</p><p id="cardPlural"><b>Множина:</b> i menù</p><p id="cardExample"><i>Posso vedere il menù?</i></p><button class="listen" onclick="event.stopPropagation();speak(document.getElementById('cardExample').textContent)">🔊 Приклад</button></div></div></div><div class="study-controls"><button class="nav-button" id="prevCard" onclick="changeCard(-1)">← Назад</button><button class="nav-button next-button" id="nextCard" onclick="changeCard(1)">Наступне слово →</button></div></div>
+<div class="game-box"><div class="game-heading"><span class="game-icon">🎯</span><h2>Trova la coppia!</h2><p>Abbina le parole italiane alle traduzioni ucraine.</p></div><div class="game-stats"><div class="game-stat"><span class="stat-number" id="pairsFound">0/0</span><span class="stat-label">Знайдено пар</span></div><div class="game-stat"><span class="stat-number" id="mistakes">0</span><span class="stat-label">Помилки</span></div></div><div class="game-progress"><div id="gameProgressFill"></div></div><div class="matching-game" id="matchingGame"></div><div id="gameMessage" class="game-message">Обери італійське слово та відповідний переклад!</div><button class="primary game-restart" onclick="startMatchingGame()">🔄 Почати знову</button></div>
+<div class="quiz-box"><div class="quiz-heading"><span class="quiz-icon">🧠</span><h2>Indovina la parola!</h2><p>Leggi la domanda e scegli la risposta corretta.</p></div><div class="quiz-stats"><span id="quizCounter"></span><span id="quizScore">⭐ 0 балів</span></div><div class="quiz-progress"><div id="quizProgressFill"></div></div><div id="quizContent"><div class="quiz-emoji" id="quizEmoji">🍽️</div><h3 id="quizQuestion"></h3><div class="quiz-options" id="quizOptions"></div><p id="quizFeedback" class="quiz-feedback"></p><button id="quizNext" class="primary" onclick="nextQuizQuestion()" disabled>Наступне запитання →</button></div><div id="quizResult" class="quiz-result" style="display:none"><div class="quiz-emoji">🏆</div><h3>Complimenti!</h3><p id="quizFinalScore"></p><button class="primary" onclick="startQuiz()">🔄 Спробувати ще раз</button></div></div>
+<div class="audio-box"><div class="audio-heading"><span class="audio-icon">🎧</span><h2>Ascolta e scegli!</h2><p>Ascolta la parola italiana e scegli la traduzione corretta.</p></div><div class="audio-stats"><span id="audioCounter"></span><span id="audioScore">⭐ 0 балів</span></div><div class="audio-progress"><div id="audioProgressFill"></div></div><div id="audioContent"><div class="audio-player"><button type="button" class="audio-play" onclick="playAudioWord()">🔊 Прослухати слово</button><p>Натисни, щоб прослухати ще раз</p></div><h3>Обери правильний переклад</h3><div id="audioOptions" class="audio-options"></div><p id="audioFeedback" class="audio-feedback"></p><button id="audioNext" class="primary" onclick="nextAudioQuestion()" disabled>Наступне запитання →</button></div><div id="audioResult" class="audio-result" style="display:none"><div class="audio-icon">🏆</div><h3>Ottimo ascolto!</h3><p id="audioFinalScore"></p><button class="primary" onclick="startAudioQuiz()">🔄 Спробувати ще раз</button></div></div>
+<div class="gap-box"><div class="gap-heading"><span class="gap-icon">✍️</span><h2>Completa la frase!</h2><p>Completa le frasi con la parola corretta.</p></div><div class="gap-stats"><span id="gapCounter"></span><span id="gapScore">⭐ 0 балів</span></div><div class="gap-progress"><div id="gapProgressFill"></div></div><div id="gapContent"><div class="gap-emoji">📝</div><h3 id="gapSentence"></h3><button id="gapHint" class="gap-hint" onclick="showGapHint()">💡 Показати підказку</button><p id="gapHintText" class="gap-hint-text" style="display:none"></p><p id="gapTranslation" class="gap-translation"></p><div id="gapOptions" class="gap-options"></div><p id="gapFeedback" class="gap-feedback"></p><button id="gapNext" class="primary" onclick="nextGapQuestion()" disabled>Наступне запитання →</button></div><div id="gapResult" class="gap-result" style="display:none"><div class="gap-icon">🏆</div><h3>Ben fatto!</h3><p id="gapFinalScore"></p><button class="primary" onclick="startGapQuiz()">🔄 Спробувати ще раз</button></div></div>
+</section></main><footer>Paroliamo · Impara, gioca, parla! 💜</footer>
 <script>
-  
-const restaurantCards = [
-  {emoji:"📖",word:"il menù",translation:"меню",plural:"i menù",example:"Posso vedere il menù?"},
-  {emoji:"👨‍🍳",word:"il cameriere",translation:"офіціант",plural:"la cameriera (жін.)",example:"Chiamo il cameriere."},
-  {emoji:"🪑",word:"il tavolo",translation:"стіл",plural:"i tavoli",example:"Il tavolo è libero."},
-  {emoji:"🧾",word:"il conto",translation:"рахунок",plural:"i conti",example:"Chiedo il conto."},
-  {emoji:"🍽️",word:"il piatto",translation:"страва, тарілка",plural:"i piatti",example:"Questo piatto è buonissimo!"},
-  {emoji:"🥛",word:"il bicchiere",translation:"склянка",plural:"i bicchieri",example:"Un bicchiere d'acqua, grazie."}
+/* ======================================================
+   PAROLIAMO — ЄДИНА БАЗА ДАНИХ УРОКУ
+   Щоб додати нову тему, достатньо створити новий набір
+   lessonWords та відповідні quiz / audio / gap поля.
+   ====================================================== */
+const lessonWords = [
+  {
+    id: 1, emoji: "📖", word: "il menù", translation: "меню",
+    plural: "i menù", example: "Posso vedere il menù?",
+    quiz: { question: "Як італійською буде «меню»?", options: ["il menù", "il conto", "il piatto"], answer: "il menù", explanation: "Il menù — це меню." },
+    audioOptions: ["меню", "рахунок", "страва"],
+    gap: { sentence: "Scusi, posso vedere il ___?", answer: "menù", hint: "Вибачте, можна подивитися меню?", options: ["conto", "menù", "piatto"], translation: "Вибачте, можна подивитися меню?", explanation: "Il menù = меню." }
+  },
+  {
+    id: 2, emoji: "👨‍🍳", word: "il cameriere", translation: "офіціант",
+    plural: "la cameriera (жін.)", example: "Chiamo il cameriere.",
+    quiz: { question: "Хто такий il cameriere?", options: ["кухар", "офіціант", "власник ресторану"], answer: "офіціант", explanation: "Il cameriere — офіціант, la cameriera — офіціантка." },
+    audioOptions: ["кухар", "офіціант", "власник ресторану"],
+    gap: { sentence: "Il ___ è molto gentile.", answer: "cameriere", hint: "Офіціант дуже привітний.", options: ["cameriere", "bicchiere", "tavolo"], translation: "Офіціант дуже привітний.", explanation: "Il cameriere = офіціант." }
+  },
+  {
+    id: 3, emoji: "🪑", word: "il tavolo", translation: "стіл",
+    plural: "i tavoli", example: "Il tavolo è libero.",
+    quiz: { question: "Як італійською буде «стіл»?", options: ["la sedia", "il bicchiere", "il tavolo"], answer: "il tavolo", explanation: "Il tavolo — стіл. La sedia — стілець." },
+    audioOptions: ["стілець", "склянка", "стіл"],
+    gap: { sentence: "Questo ___ è libero?", answer: "tavolo", hint: "Цей столик вільний?", options: ["piatto", "tavolo", "conto"], translation: "Цей столик вільний?", explanation: "Il tavolo = стіл / столик." }
+  },
+  {
+    id: 4, emoji: "🧾", word: "il conto", translation: "рахунок",
+    plural: "i conti", example: "Chiedo il conto.",
+    quiz: { question: "Що означає il conto?", options: ["рахунок", "меню", "замовлення"], answer: "рахунок", explanation: "Il conto — рахунок у ресторані." },
+    audioOptions: ["замовлення", "рахунок", "меню"],
+    gap: { sentence: "Il ___, per favore!", answer: "conto", hint: "Рахунок, будь ласка!", options: ["menù", "conto", "cameriere"], translation: "Рахунок, будь ласка!", explanation: "Il conto = рахунок." }
+  },
+  {
+    id: 5, emoji: "🍽️", word: "il piatto", translation: "страва, тарілка",
+    plural: "i piatti", example: "Questo piatto è buonissimo!",
+    quiz: { question: "Як італійською буде «страва»?", options: ["il piatto", "il pane", "il bicchiere"], answer: "il piatto", explanation: "Il piatto — страва або тарілка." },
+    audioCorrect: "страва / тарілка",
+    audioOptions: ["страва / тарілка", "хліб", "склянка"],
+    gap: { sentence: "Questo ___ è buonissimo!", answer: "piatto", hint: "Ця страва дуже смачна!", options: ["bicchiere", "piatto", "tavolo"], translation: "Ця страва дуже смачна!", explanation: "Il piatto = страва або тарілка." }
+  },
+  {
+    id: 6, emoji: "🥛", word: "il bicchiere", translation: "склянка",
+    plural: "i bicchieri", example: "Un bicchiere d'acqua, grazie.",
+    quiz: { question: "Що означає il bicchiere?", options: ["пляшка", "склянка", "чашка"], answer: "склянка", explanation: "Il bicchiere — склянка." },
+    audioOptions: ["пляшка", "чашка", "склянка"],
+    gap: { sentence: "Vorrei un ___ d'acqua, per favore.", answer: "bicchiere", hint: "Я хотів/хотіла б склянку води, будь ласка.", options: ["bicchiere", "tavolo", "menù"], translation: "Я хотів/хотіла б склянку води, будь ласка.", explanation: "Un bicchiere d'acqua = склянка води." }
+  }
 ];
 
-let currentCard = 0;
-
-function showCard(){
-  const card = restaurantCards[currentCard];
-  document.getElementById("cardEmoji").textContent = card.emoji;
-  document.getElementById("cardWord").textContent = card.word;
-  document.getElementById("backWord").textContent = card.word;
-  document.getElementById("cardTranslation").textContent = card.translation;
-  document.getElementById("cardPlural").innerHTML = "<b>Множина:</b> " + card.plural;
-  document.getElementById("cardExample").innerHTML = "<i>" + card.example + "</i>";
-
-  document.getElementById("cardCounter").textContent =
-    "Картка " + (currentCard + 1) + " із " + restaurantCards.length;
-
-  const percent = Math.round((currentCard + 1) / restaurantCards.length * 100);
-  document.getElementById("cardPercent").textContent = percent + "%";
-  document.getElementById("cardProgress").style.width = percent + "%";
-
-  document.getElementById("prevCard").disabled = currentCard === 0;
-
-  document.getElementById("nextCard").textContent =
-    currentCard === restaurantCards.length - 1 ? "Почати спочатку ↻" : "Наступне слово →";
-
-  document.getElementById("studyCard").classList.remove("flipped");
-}
-
-function changeCard(direction){
-  if(direction === 1 && currentCard === restaurantCards.length - 1){
-    currentCard = 0;
-  } else {
-    currentCard = Math.max(0, Math.min(restaurantCards.length - 1, currentCard + direction));
+// Допоміжні функції
+const $ = id => document.getElementById(id);
+function shuffle(items){
+  const result = [...items];
+  for(let i = result.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [result[i], result[j]] = [result[j], result[i]];
   }
+  return result;
+}
+function formatPoints(value){ return Number.isInteger(value) ? String(value) : value.toFixed(1); }
+
+// FLASHCARDS — використовують lessonWords без дублювання
+let currentCard = 0;
+function showCard(){
+  if(!lessonWords.length) return;
+  const card = lessonWords[currentCard];
+  $("cardEmoji").textContent = card.emoji || "📚";
+  $("cardWord").textContent = card.word;
+  $("backWord").textContent = card.word;
+  $("cardTranslation").textContent = card.translation;
+  $("cardPlural").innerHTML = "<b>Множина:</b> " + (card.plural || "—");
+  $("cardExample").innerHTML = "<i>" + (card.example || "") + "</i>";
+  $("cardCounter").textContent = `Картка ${currentCard + 1} із ${lessonWords.length}`;
+  const percent = Math.round((currentCard + 1) / lessonWords.length * 100);
+  $("cardPercent").textContent = percent + "%";
+  $("cardProgress").style.width = percent + "%";
+  $("prevCard").disabled = currentCard === 0;
+  $("nextCard").textContent = currentCard === lessonWords.length - 1 ? "Почати спочатку ↻" : "Наступне слово →";
+  $("studyCard").classList.remove("flipped");
+}
+function changeCard(direction){
+  if(direction === 1 && currentCard === lessonWords.length - 1) currentCard = 0;
+  else currentCard = Math.max(0, Math.min(lessonWords.length - 1, currentCard + direction));
   showCard();
 }
 
-showCard();
-
-// MATCHING GAME
-
-const matchingWords = [
-  {id:1, italian:"il menù", ukrainian:"меню"},
-  {id:2, italian:"il cameriere", ukrainian:"офіціант"},
-  {id:3, italian:"il tavolo", ukrainian:"стіл"},
-  {id:4, italian:"il conto", ukrainian:"рахунок"},
-  {id:5, italian:"il piatto", ukrainian:"страва, тарілка"},
-  {id:6, italian:"il bicchiere", ukrainian:"склянка"}
-];
-
-let selectedCards = [];
-let matchedPairs = 0;
-let gameMistakes = 0;
-let gameLocked = false;
-
+// MATCHING GAME — пари формуються автоматично з основної бази
+let selectedCards = [], matchedPairs = 0, gameMistakes = 0, gameLocked = false;
 function startMatchingGame(){
-  selectedCards = [];
-  matchedPairs = 0;
-  gameMistakes = 0;
-  gameLocked = false;
-
-  document.getElementById("pairsFound").textContent = "0/6";
-  document.getElementById("mistakes").textContent = "0";
-  document.getElementById("gameProgressFill").style.width = "0%";
-  document.getElementById("gameMessage").textContent =
-    "Обери італійське слово та відповідний переклад!";
-
+  selectedCards = []; matchedPairs = 0; gameMistakes = 0; gameLocked = false;
+  $("pairsFound").textContent = `0/${lessonWords.length}`;
+  $("mistakes").textContent = "0";
+  $("gameProgressFill").style.width = "0%";
+  $("gameMessage").textContent = "Обери італійське слово та відповідний переклад!";
   const cards = [];
-
-  matchingWords.forEach(word => {
-    cards.push({
-      id:word.id,
-      type:"italian",
-      text:word.italian
-    });
-
-    cards.push({
-      id:word.id,
-      type:"ukrainian",
-      text:word.ukrainian
-    });
+  lessonWords.forEach(word => {
+    cards.push({id: word.id, type: "italian", text: word.word});
+    cards.push({id: word.id, type: "ukrainian", text: word.translation});
   });
-
-  for(let i = cards.length - 1; i > 0; i--){
-    const j = Math.floor(Math.random() * (i + 1));
-    [cards[i], cards[j]] = [cards[j], cards[i]];
-  }
-
-  const game = document.getElementById("matchingGame");
-  game.innerHTML = "";
-
-  cards.forEach(card => {
+  const game = $("matchingGame"); game.innerHTML = "";
+  shuffle(cards).forEach(card => {
     const button = document.createElement("button");
-
-    button.className = "match-card";
-    button.textContent = card.text;
-    button.type = "button";
-
-    button.dataset.id = card.id;
-    button.dataset.cardType = card.type;
-
+    button.className = "match-card"; button.textContent = card.text; button.type = "button";
+    button.dataset.id = card.id; button.dataset.cardType = card.type;
     button.addEventListener("click", () => selectMatchCard(button));
-
     game.appendChild(button);
   });
 }
-
 function selectMatchCard(button){
-  if(gameLocked ||
-     button.disabled ||
-     button.classList.contains("selected")){
-    return;
-  }
-
-  button.classList.add("selected");
-  selectedCards.push(button);
-
-  if(selectedCards.length === 2){
-    checkMatch();
-  }
+  if(gameLocked || button.disabled || button.classList.contains("selected")) return;
+  button.classList.add("selected"); selectedCards.push(button);
+  if(selectedCards.length === 2) checkMatch();
 }
-
 function checkMatch(){
-  const first = selectedCards[0];
-  const second = selectedCards[1];
-
-  const isCorrect =
-    first.dataset.id === second.dataset.id &&
-    first.dataset.cardType !== second.dataset.cardType;
-
-  if(isCorrect){
+  const [first, second] = selectedCards;
+  const correct = first.dataset.id === second.dataset.id && first.dataset.cardType !== second.dataset.cardType;
+  if(correct){
     playSound("correct");
-
-    first.classList.remove("selected");
-    second.classList.remove("selected");
-
-    first.classList.add("correct");
-    second.classList.add("correct");
-
-    first.disabled = true;
-    second.disabled = true;
-
+    [first, second].forEach(card => {card.classList.remove("selected");card.classList.add("correct");card.disabled = true;});
     matchedPairs++;
-
-    document.getElementById("pairsFound").textContent =
-      matchedPairs + "/6";
-
-    document.getElementById("gameProgressFill").style.width =
-      (matchedPairs / matchingWords.length * 100) + "%";
-
+    $("pairsFound").textContent = `${matchedPairs}/${lessonWords.length}`;
+    $("gameProgressFill").style.width = `${matchedPairs / lessonWords.length * 100}%`;
     selectedCards = [];
-
-    if(matchedPairs === matchingWords.length){
-      document.getElementById("gameMessage").textContent =
-        "🎉 Bravissima! Усі пари знайдено!";
-
-    } else {
-      document.getElementById("gameMessage").textContent =
-        "✨ Правильно! Чудова робота!";
-    }
-
-} else {
-    playSound("wrong");
-
-    gameMistakes++;
-
-    document.getElementById("mistakes").textContent =
-      gameMistakes;
-
-    document.getElementById("gameMessage").textContent =
-      "Спробуй ще раз! 😊";
-
-    first.classList.add("wrong");
-    second.classList.add("wrong");
-
-    gameLocked = true;
-
-    setTimeout(() => {
-      first.classList.remove("selected", "wrong");
-      second.classList.remove("selected", "wrong");
-
-      selectedCards = [];
-      gameLocked = false;
-    }, 850);
+    $("gameMessage").textContent = matchedPairs === lessonWords.length ? "🎉 Bravissima! Усі пари знайдено!" : "✨ Правильно! Чудова робота!";
+  } else {
+    playSound("wrong"); gameMistakes++;
+    $("mistakes").textContent = gameMistakes;
+    $("gameMessage").textContent = "Спробуй ще раз! 😊";
+    first.classList.add("wrong"); second.classList.add("wrong"); gameLocked = true;
+    setTimeout(() => {first.classList.remove("selected", "wrong");second.classList.remove("selected", "wrong");selectedCards = [];gameLocked = false;}, 850);
   }
 }
 
-// Запускаємо гру при відкритті сторінки
-startMatchingGame();
-
-// QUIZ GAME: INDOVINA LA PAROLA
-
-const quizQuestions = [
-  {
-    emoji:"📖",
-    question:"Як італійською буде «меню»?",
-    options:["il menù","il conto","il piatto"],
-    answer:"il menù",
-    explanation:"Il menù — це меню."
-  },
-  {
-    emoji:"👨‍🍳",
-    question:"Хто такий il cameriere?",
-    options:["кухар","офіціант","власник ресторану"],
-    answer:"офіціант",
-    explanation:"Il cameriere — офіціант, la cameriera — офіціантка."
-  },
-  {
-    emoji:"🪑",
-    question:"Як італійською буде «стіл»?",
-    options:["la sedia","il bicchiere","il tavolo"],
-    answer:"il tavolo",
-    explanation:"Il tavolo — стіл. La sedia — стілець."
-  },
-  {
-    emoji:"🧾",
-    question:"Що означає il conto?",
-    options:["рахунок","меню","замовлення"],
-    answer:"рахунок",
-    explanation:"Il conto — рахунок у ресторані."
-  },
-  {
-    emoji:"🍽️",
-    question:"Як італійською буде «страва»?",
-    options:["il piatto","il pane","il bicchiere"],
-    answer:"il piatto",
-    explanation:"Il piatto — страва або тарілка."
-  },
-  {
-    emoji:"🥛",
-    question:"Що означає il bicchiere?",
-    options:["пляшка","склянка","чашка"],
-    answer:"склянка",
-    explanation:"Il bicchiere — склянка."
-  }
-];
-
-let currentQuizQuestion = 0;
-let quizPoints = 0;
-let quizAnswered = false;
-
+// MULTIPLE-CHOICE QUIZ — дані запитань зберігаються біля відповідного слова
+const quizQuestions = lessonWords.filter(item => item.quiz).map(item => ({emoji:item.emoji, ...item.quiz}));
+let currentQuizQuestion = 0, quizPoints = 0, quizAnswered = false;
 function startQuiz(){
-  currentQuizQuestion = 0;
-  quizPoints = 0;
-  quizAnswered = false;
-
-  document.getElementById("quizContent").style.display = "block";
-  document.getElementById("quizResult").style.display = "none";
-
+  currentQuizQuestion = 0; quizPoints = 0; quizAnswered = false;
+  $("quizContent").style.display = "block"; $("quizResult").style.display = "none";
   showQuizQuestion();
 }
-
 function showQuizQuestion(){
-  const question = quizQuestions[currentQuizQuestion];
-
-  quizAnswered = false;
-
-  document.getElementById("quizCounter").textContent =
-    "Запитання " + (currentQuizQuestion + 1) + " із " + quizQuestions.length;
-
-  document.getElementById("quizScore").textContent =
-    "⭐ " + quizPoints + " балів";
-
-  document.getElementById("quizProgressFill").style.width =
-    (currentQuizQuestion / quizQuestions.length * 100) + "%";
-
-  document.getElementById("quizEmoji").textContent = question.emoji;
-  document.getElementById("quizQuestion").textContent = question.question;
-  document.getElementById("quizFeedback").textContent = "";
-
-  const nextButton = document.getElementById("quizNext");
-  nextButton.disabled = true;
-  nextButton.textContent =
-    currentQuizQuestion === quizQuestions.length - 1
-      ? "Побачити результат →"
-      : "Наступне запитання →";
-
-  const optionsBox = document.getElementById("quizOptions");
-  optionsBox.innerHTML = "";
-
+  const question = quizQuestions[currentQuizQuestion]; quizAnswered = false;
+  $("quizCounter").textContent = `Запитання ${currentQuizQuestion + 1} із ${quizQuestions.length}`;
+  $("quizScore").textContent = `⭐ ${quizPoints} балів`;
+  $("quizProgressFill").style.width = `${currentQuizQuestion / quizQuestions.length * 100}%`;
+  $("quizEmoji").textContent = question.emoji || "🧠";
+  $("quizQuestion").textContent = question.question;
+  $("quizFeedback").textContent = "";
+  const next = $("quizNext"); next.disabled = true;
+  next.textContent = currentQuizQuestion === quizQuestions.length - 1 ? "Побачити результат →" : "Наступне запитання →";
+  const box = $("quizOptions"); box.innerHTML = "";
   question.options.forEach(option => {
-    const button = document.createElement("button");
-
-    button.type = "button";
-    button.className = "quiz-option";
-    button.textContent = option;
-
-    button.addEventListener("click", () => checkQuizAnswer(button, option));
-
-    optionsBox.appendChild(button);
+    const button = document.createElement("button"); button.type = "button"; button.className = "quiz-option"; button.textContent = option;
+    button.addEventListener("click", () => checkQuizAnswer(button, option)); box.appendChild(button);
   });
 }
-
 function checkQuizAnswer(button, answer){
-  if(quizAnswered) return;
-
-  quizAnswered = true;
-
+  if(quizAnswered) return; quizAnswered = true;
   const question = quizQuestions[currentQuizQuestion];
-  const buttons = document.querySelectorAll(".quiz-option");
-
-  buttons.forEach(optionButton => {
-    optionButton.disabled = true;
-
-    if(optionButton.textContent === question.answer){
-      optionButton.classList.add("correct");
-    }
-  });
-
-  const feedback = document.getElementById("quizFeedback");
-
-  if(answer === question.answer){
-    quizPoints++;
-    playSound("correct");
-    feedback.textContent = "🎉 Bravissima! Правильна відповідь! " +
-      question.explanation;
-  } else {
-    playSound("wrong");
-    button.classList.add("wrong");
-    feedback.textContent = "😊 Не зовсім! " + question.explanation;
-  }
-
-  document.getElementById("quizScore").textContent =
-    "⭐ " + quizPoints + " балів";
-
-  document.getElementById("quizNext").disabled = false;
+  document.querySelectorAll(".quiz-option").forEach(option => {option.disabled = true;if(option.textContent === question.answer) option.classList.add("correct");});
+  if(answer === question.answer){quizPoints++;playSound("correct");$("quizFeedback").textContent = "🎉 Bravissima! Правильна відповідь! " + question.explanation;}
+  else{playSound("wrong");button.classList.add("wrong");$("quizFeedback").textContent = "😊 Не зовсім! " + question.explanation;}
+  $("quizScore").textContent = `⭐ ${quizPoints} балів`; $("quizNext").disabled = false;
 }
-
 function nextQuizQuestion(){
-  if(!quizAnswered) return;
-
-  currentQuizQuestion++;
-
-  if(currentQuizQuestion < quizQuestions.length){
-    showQuizQuestion();
-  } else {
-    finishQuiz();
-  }
+  if(!quizAnswered) return; currentQuizQuestion++;
+  if(currentQuizQuestion < quizQuestions.length) showQuizQuestion(); else finishQuiz();
 }
-
 function finishQuiz(){
-  document.getElementById("quizProgressFill").style.width = "100%";
-  document.getElementById("quizContent").style.display = "none";
-  document.getElementById("quizResult").style.display = "block";
-
-  let message = "";
-
-  if(quizPoints === 6){
-    message = "Perfetto! Hai risposto a tutte le domande! 🏆";
-  } else if(quizPoints >= 4){
-    message = "Molto bene! Прекрасний результат! 🌟";
-  } else if(quizPoints >= 2){
-    message = "Bravo! Ще трохи практики — і буде чудово! 💜";
-  } else {
-    message = "Не здавайся! Повтори слова та спробуй ще раз! 🌱";
-  }
-
-  document.getElementById("quizFinalScore").textContent =
-    "Твій результат: " + quizPoints + " із 6 балів. " + message;
+  $("quizProgressFill").style.width = "100%"; $("quizContent").style.display = "none"; $("quizResult").style.display = "block";
+  const total = quizQuestions.length;
+  let message = quizPoints === total ? "Perfetto! Hai risposto a tutte le domande! 🏆" : quizPoints >= total * .65 ? "Molto bene! Прекрасний результат! 🌟" : quizPoints >= total * .3 ? "Bravo! Ще трохи практики — і буде чудово! 💜" : "Не здавайся! Повтори слова та спробуй ще раз! 🌱";
+  $("quizFinalScore").textContent = `Твій результат: ${quizPoints} із ${total} балів. ${message}`;
 }
 
-// Запускаємо тест при завантаженні сторінки
-startQuiz();
-// AUDIO QUIZ: ASCOLTA E SCEGLI
-
-const audioQuestions = [
-  {
-    word:"il menù",
-    correct:"меню",
-    options:["меню","рахунок","страва"]
-  },
-  {
-    word:"il cameriere",
-    correct:"офіціант",
-    options:["кухар","офіціант","власник ресторану"]
-  },
-  {
-    word:"il tavolo",
-    correct:"стіл",
-    options:["стілець","склянка","стіл"]
-  },
-  {
-    word:"il conto",
-    correct:"рахунок",
-    options:["замовлення","рахунок","меню"]
-  },
-  {
-    word:"il piatto",
-    correct:"страва / тарілка",
-    options:["страва / тарілка","хліб","склянка"]
-  },
-  {
-    word:"il bicchiere",
-    correct:"склянка",
-    options:["пляшка","чашка","склянка"]
-  }
-];
-
-let currentAudioQuestion = 0;
-let audioPoints = 0;
-let audioAnswered = false;
-
+// AUDIO QUIZ — переклади й варіанти відповідей також беруться з lessonWords
+const audioQuestions = lessonWords.map(item => ({word:item.word, correct:item.audioCorrect || item.translation, options:item.audioOptions || [item.translation]}));
+let currentAudioQuestion = 0, audioPoints = 0, audioAnswered = false;
 function startAudioQuiz(){
-  currentAudioQuestion = 0;
-  audioPoints = 0;
-  audioAnswered = false;
-
-  document.getElementById("audioContent").style.display = "block";
-  document.getElementById("audioResult").style.display = "none";
-
-  showAudioQuestion();
+  currentAudioQuestion = 0; audioPoints = 0; audioAnswered = false;
+  $("audioContent").style.display = "block"; $("audioResult").style.display = "none"; showAudioQuestion();
 }
-
 function showAudioQuestion(){
-  const question = audioQuestions[currentAudioQuestion];
-
-  audioAnswered = false;
-
-  document.getElementById("audioCounter").textContent =
-    "Запитання " + (currentAudioQuestion + 1) + " із " + audioQuestions.length;
-
-  document.getElementById("audioScore").textContent =
-    "⭐ " + audioPoints + " балів";
-
-  document.getElementById("audioProgressFill").style.width =
-    (currentAudioQuestion / audioQuestions.length * 100) + "%";
-
-  document.getElementById("audioFeedback").textContent = "";
-
-  const nextButton = document.getElementById("audioNext");
-  nextButton.disabled = true;
-
-  nextButton.textContent =
-    currentAudioQuestion === audioQuestions.length - 1
-      ? "Побачити результат →"
-      : "Наступне запитання →";
-
-  const optionsBox = document.getElementById("audioOptions");
-  optionsBox.innerHTML = "";
-
-  const shuffledOptions = [...question.options];
-
-  for(let i = shuffledOptions.length - 1; i > 0; i--){
-    const j = Math.floor(Math.random() * (i + 1));
-    [shuffledOptions[i], shuffledOptions[j]] =
-      [shuffledOptions[j], shuffledOptions[i]];
-  }
-
-  shuffledOptions.forEach(option => {
-    const button = document.createElement("button");
-
-    button.type = "button";
-    button.className = "audio-option";
-    button.textContent = option;
-
-    button.addEventListener("click", () =>
-      checkAudioAnswer(button, option)
-    );
-
-    optionsBox.appendChild(button);
+  const question = audioQuestions[currentAudioQuestion]; audioAnswered = false;
+  $("audioCounter").textContent = `Запитання ${currentAudioQuestion + 1} із ${audioQuestions.length}`;
+  $("audioScore").textContent = `⭐ ${audioPoints} балів`;
+  $("audioProgressFill").style.width = `${currentAudioQuestion / audioQuestions.length * 100}%`;
+  $("audioFeedback").textContent = "";
+  const next = $("audioNext"); next.disabled = true;
+  next.textContent = currentAudioQuestion === audioQuestions.length - 1 ? "Побачити результат →" : "Наступне запитання →";
+  const box = $("audioOptions"); box.innerHTML = "";
+  shuffle(question.options).forEach(option => {
+    const button = document.createElement("button"); button.type = "button"; button.className = "audio-option"; button.textContent = option;
+    button.addEventListener("click", () => checkAudioAnswer(button, option)); box.appendChild(button);
   });
 }
-
-function playAudioWord(){
-  if(!audioAnswered){
-    speak(audioQuestions[currentAudioQuestion].word);
-  }
-}
-
+function playAudioWord(){if(!audioAnswered) speak(audioQuestions[currentAudioQuestion].word);}
 function checkAudioAnswer(button, answer){
-  if(audioAnswered) return;
-
-  audioAnswered = true;
-
-  const question = audioQuestions[currentAudioQuestion];
-  const buttons = document.querySelectorAll(".audio-option");
-
-  buttons.forEach(optionButton => {
-    optionButton.disabled = true;
-
-    if(optionButton.textContent === question.correct){
-      optionButton.classList.add("correct");
-    }
-  });
-
-  const feedback = document.getElementById("audioFeedback");
-
-  if(answer === question.correct){
-    audioPoints++;
-    playSound("correct");
-
-    feedback.textContent = "🎉 Bravissima! Правильно!";
-
-  } else {
-    playSound("wrong");
-    button.classList.add("wrong");
-
-    feedback.textContent =
-      "😊 Не зовсім! Правильна відповідь: " + question.correct;
-  }
-
-  document.getElementById("audioScore").textContent =
-    "⭐ " + audioPoints + " балів";
-
-  document.getElementById("audioNext").disabled = false;
+  if(audioAnswered) return; audioAnswered = true; const question = audioQuestions[currentAudioQuestion];
+  document.querySelectorAll(".audio-option").forEach(option => {option.disabled = true;if(option.textContent === question.correct) option.classList.add("correct");});
+  if(answer === question.correct){audioPoints++;playSound("correct");$("audioFeedback").textContent = "🎉 Bravissima! Правильно!";}
+  else{playSound("wrong");button.classList.add("wrong");$("audioFeedback").textContent = "😊 Не зовсім! Правильна відповідь: " + question.correct;}
+  $("audioScore").textContent = `⭐ ${audioPoints} балів`; $("audioNext").disabled = false;
 }
-
-function nextAudioQuestion(){
-  if(!audioAnswered) return;
-
-  currentAudioQuestion++;
-
-  if(currentAudioQuestion < audioQuestions.length){
-    showAudioQuestion();
-  } else {
-    finishAudioQuiz();
-  }
-}
-
+function nextAudioQuestion(){if(!audioAnswered) return;currentAudioQuestion++;if(currentAudioQuestion < audioQuestions.length) showAudioQuestion();else finishAudioQuiz();}
 function finishAudioQuiz(){
-  document.getElementById("audioProgressFill").style.width = "100%";
-  document.getElementById("audioContent").style.display = "none";
-  document.getElementById("audioResult").style.display = "block";
-
-  let message = "";
-
-  if(audioPoints === 6){
-    message = "Perfetto! Hai riconosciuto tutte le parole! 🏆";
-  } else if(audioPoints >= 4){
-    message = "Molto bene! Чудовий результат! 🌟";
-  } else if(audioPoints >= 2){
-    message = "Bravo! Продовжуй тренувати слух! 💜";
-  } else {
-    message = "Не здавайся! Спробуй ще раз! 🌱";
-  }
-
-  document.getElementById("audioFinalScore").textContent =
-    "Твій результат: " + audioPoints + " із 6 балів. " + message;
+  $("audioProgressFill").style.width = "100%"; $("audioContent").style.display = "none"; $("audioResult").style.display = "block";
+  const total = audioQuestions.length;
+  let message = audioPoints === total ? "Perfetto! Hai riconosciuto tutte le parole! 🏆" : audioPoints >= total * .65 ? "Molto bene! Чудовий результат! 🌟" : audioPoints >= total * .3 ? "Bravo! Продовжуй тренувати слух! 💜" : "Не здавайся! Спробуй ще раз! 🌱";
+  $("audioFinalScore").textContent = `Твій результат: ${audioPoints} із ${total} балів. ${message}`;
 }
 
-// Запускаємо аудіогру при завантаженні сторінки
-startAudioQuiz();
 // SOUND EFFECTS
-
 let audioContext;
-
 function playSound(type){
   try{
-    if(!audioContext){
-      audioContext = new (window.AudioContext || window.webkitAudioContext)();
-    }
-
-    if(audioContext.state === "suspended"){
-      audioContext.resume();
-    }
-
+    if(!audioContext) audioContext = new (window.AudioContext || window.webkitAudioContext)();
+    if(audioContext.state === "suspended") audioContext.resume();
     const now = audioContext.currentTime;
-
-    const notes = type === "correct"
-      ? [523.25, 659.25, 783.99]
-      : [220, 164.81];
-
-    notes.forEach((frequency, index) => {
-      const oscillator = audioContext.createOscillator();
-      const gain = audioContext.createGain();
-
-      oscillator.type = "sine";
-      oscillator.frequency.value = frequency;
-
-      const start = now + index * (type === "correct" ? 0.12 : 0.16);
-
-      gain.gain.setValueAtTime(0.0001, start);
-      gain.gain.exponentialRampToValueAtTime(0.16, start + 0.02);
-      gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.2);
-
-      oscillator.connect(gain);
-      gain.connect(audioContext.destination);
-
-      oscillator.start(start);
-      oscillator.stop(start + 0.22);
+    const notes = type === "correct" ? [523.25,659.25,783.99] : [220,164.81];
+    notes.forEach((frequency,index) => {
+      const oscillator = audioContext.createOscillator(), gain = audioContext.createGain();
+      oscillator.type = "sine"; oscillator.frequency.value = frequency;
+      const start = now + index * (type === "correct" ? .12 : .16);
+      gain.gain.setValueAtTime(.0001,start);gain.gain.exponentialRampToValueAtTime(.16,start+.02);gain.gain.exponentialRampToValueAtTime(.0001,start+.2);
+      oscillator.connect(gain);gain.connect(audioContext.destination);oscillator.start(start);oscillator.stop(start+.22);
     });
-
-  } catch(error){
-    console.log("Звуковий ефект недоступний", error);
-  }
+  }catch(error){console.log("Звуковий ефект недоступний",error);}
 }
-  // FILL IN THE GAPS
 
-const gapQuestions = [
-  {
-    sentence:"Vorrei un ___ d'acqua, per favore.",
-    answer:"bicchiere",
-    hint:"Я хотів/хотіла б склянку води, будь ласка.",
-    options:["bicchiere","tavolo","menù"],
-    translation:"Я хотів/хотіла б склянку води, будь ласка.",
-    explanation:"Un bicchiere d'acqua = склянка води."
-  },
-  {
-    sentence:"Scusi, posso vedere il ___?",
-    answer:"menù",
-    hint:"Вибачте, можна подивитися меню?",
-    options:["conto","menù","piatto"],
-    translation:"Вибачте, можна подивитися меню?",
-    explanation:"Il menù = меню."
-  },
-  {
-    sentence:"Il ___ è molto gentile.",
-    answer:"cameriere",
-    hint:"Офіціант дуже привітний.",
-    options:["cameriere","bicchiere","tavolo"],
-    translation:"Офіціант дуже привітний.",
-    explanation:"Il cameriere = офіціант."
-  },
-  {
-    sentence:"Questo ___ è libero?",
-    answer:"tavolo",
-    hint:"Цей столик вільний?",
-    options:["piatto","tavolo","conto"],
-    translation:"Цей столик вільний?",
-    explanation:"Il tavolo = стіл / столик."
-  },
-  {
-    sentence:"Il ___, per favore!",
-    answer:"conto",
-    hint:"Рахунок, будь ласка!",
-    options:["menù","conto","cameriere"],
-    translation:"Рахунок, будь ласка!",
-    explanation:"Il conto = рахунок."
-  },
-  {
-    sentence:"Questo ___ è buonissimo!",
-    answer:"piatto",
-    hint:"Ця страва дуже смачна!",
-    options:["bicchiere","piatto","tavolo"],
-    translation:"Ця страва дуже смачна!",
-    explanation:"Il piatto = страва або тарілка."
-  }
-];
-
-let currentGapQuestion = 0;
-let gapPoints = 0;
-let gapAnswered = false;
-let gapHintUsed = false;
-  
+// GAP FILL — кожне речення прив'язане до відповідного слова в lessonWords
+const gapQuestions = lessonWords.filter(item => item.gap).map(item => item.gap);
+let currentGapQuestion = 0, gapPoints = 0, gapAnswered = false, gapHintUsed = false;
 function startGapQuiz(){
-  currentGapQuestion = 0;
-  gapPoints = 0;
-
-  document.getElementById("gapContent").style.display = "block";
-  document.getElementById("gapResult").style.display = "none";
-
-  showGapQuestion();
+  currentGapQuestion = 0; gapPoints = 0;
+  $("gapContent").style.display = "block"; $("gapResult").style.display = "none"; showGapQuestion();
 }
-
 function showGapQuestion(){
-  const question = gapQuestions[currentGapQuestion];
-
-  gapAnswered = false;
-
-  document.getElementById("gapCounter").textContent =
-    `Запитання ${currentGapQuestion + 1} із ${gapQuestions.length}`;
-
-  document.getElementById("gapScore").textContent =
-    `⭐ ${gapPoints} балів`;
-
-  document.getElementById("gapProgressFill").style.width =
-    `${currentGapQuestion / gapQuestions.length * 100}%`;
-
-  document.getElementById("gapSentence").textContent = question.sentence;
-  document.getElementById("gapTranslation").textContent = "";
-  document.getElementById("gapHintText").textContent = "";
-document.getElementById("gapHintText").style.display = "none";
-document.getElementById("gapHint").style.display = "inline-block";
-
-gapHintUsed = false;
-  document.getElementById("gapFeedback").textContent = "";
-
-  const nextButton = document.getElementById("gapNext");
-  nextButton.disabled = true;
-  nextButton.textContent =
-    currentGapQuestion === gapQuestions.length - 1
-      ? "Побачити результат 🏆"
-      : "Наступне запитання →";
-
-  const optionsContainer = document.getElementById("gapOptions");
-  optionsContainer.innerHTML = "";
-
-  const shuffledOptions = [...question.options]
-    .sort(() => Math.random() - 0.5);
-
-  shuffledOptions.forEach(option => {
-    const button = document.createElement("button");
-
-    button.className = "gap-option";
-    button.textContent = option;
-
-    button.onclick = () => checkGapAnswer(button, option);
-
-    optionsContainer.appendChild(button);
+  const question = gapQuestions[currentGapQuestion]; gapAnswered = false; gapHintUsed = false;
+  $("gapCounter").textContent = `Запитання ${currentGapQuestion + 1} із ${gapQuestions.length}`;
+  $("gapScore").textContent = `⭐ ${formatPoints(gapPoints)} балів`;
+  $("gapProgressFill").style.width = `${currentGapQuestion / gapQuestions.length * 100}%`;
+  $("gapSentence").textContent = question.sentence; $("gapTranslation").textContent = "";
+  $("gapHintText").textContent = ""; $("gapHintText").style.display = "none"; $("gapHint").style.display = "inline-block";
+  $("gapFeedback").textContent = "";
+  const next = $("gapNext"); next.disabled = true;
+  next.textContent = currentGapQuestion === gapQuestions.length - 1 ? "Побачити результат 🏆" : "Наступне запитання →";
+  const box = $("gapOptions"); box.innerHTML = "";
+  shuffle(question.options).forEach(option => {
+    const button = document.createElement("button"); button.type = "button"; button.className = "gap-option"; button.textContent = option;
+    button.addEventListener("click", () => checkGapAnswer(button, option)); box.appendChild(button);
   });
 }
 function showGapHint(){
-  if(gapAnswered) return;
-
+  if(gapAnswered || gapHintUsed) return; gapHintUsed = true;
   const question = gapQuestions[currentGapQuestion];
-
-  document.getElementById("gapHintText").textContent =
-    "💡 " + question.hint;
-
-  document.getElementById("gapHintText").style.display = "block";
-  document.getElementById("gapHint").style.display = "none";
+  $("gapHintText").textContent = "💡 " + question.hint; $("gapHintText").style.display = "block"; $("gapHint").style.display = "none";
 }
 function checkGapAnswer(button, answer){
-  if(gapAnswered) return;
-
-  gapAnswered = true;
-
-  const question = gapQuestions[currentGapQuestion];
-  const buttons = document.querySelectorAll(".gap-option");
-
-  buttons.forEach(optionButton => {
-    optionButton.disabled = true;
-
-    if(optionButton.textContent === question.answer){
-      optionButton.classList.add("correct");
-    }
-  });
-
-  if(answer === question.answer){
-  gapPoints += gapHintUsed ? 0.5 : 1;
-  playSound("correct");
-
-    document.getElementById("gapFeedback").textContent =
-      "🎉 Bravissima! " + question.explanation;
-  } else {
-    button.classList.add("wrong");
-    playSound("wrong");
-
-    document.getElementById("gapFeedback").textContent =
-      "😊 Не зовсім! " + question.explanation;
-  }
-
-  document.getElementById("gapScore").textContent =
-    `⭐ ${gapPoints} балів`;
-
-  document.getElementById("gapTranslation").textContent =
-    question.translation;
-
-  document.getElementById("gapNext").disabled = false;
+  if(gapAnswered) return; gapAnswered = true; const question = gapQuestions[currentGapQuestion];
+  document.querySelectorAll(".gap-option").forEach(option => {option.disabled = true;if(option.textContent === question.answer) option.classList.add("correct");});
+  if(answer === question.answer){gapPoints += gapHintUsed ? .5 : 1;playSound("correct");$("gapFeedback").textContent = "🎉 Bravissima! " + question.explanation;}
+  else{playSound("wrong");button.classList.add("wrong");$("gapFeedback").textContent = "😊 Не зовсім! " + question.explanation;}
+  $("gapScore").textContent = `⭐ ${formatPoints(gapPoints)} балів`; $("gapTranslation").textContent = question.translation; $("gapNext").disabled = false;
 }
-
-function nextGapQuestion(){
-  if(!gapAnswered) return;
-
-  if(currentGapQuestion < gapQuestions.length - 1){
-    currentGapQuestion++;
-    showGapQuestion();
-  } else {
-    finishGapQuiz();
-  }
-}
-
+function nextGapQuestion(){if(!gapAnswered) return;currentGapQuestion++;if(currentGapQuestion < gapQuestions.length) showGapQuestion();else finishGapQuiz();}
 function finishGapQuiz(){
-  document.getElementById("gapContent").style.display = "none";
-  document.getElementById("gapResult").style.display = "block";
-
-  document.getElementById("gapProgressFill").style.width = "100%";
-
-  document.getElementById("gapFinalScore").textContent =
-    `Твій результат: ${gapPoints} із ${gapQuestions.length} правильних відповідей!`;
+  $("gapContent").style.display = "none"; $("gapResult").style.display = "block"; $("gapProgressFill").style.width = "100%";
+  $("gapFinalScore").textContent = `Твій результат: ${formatPoints(gapPoints)} із ${gapQuestions.length} можливих балів!`;
 }
 
-startGapQuiz();
-  function speak(text){
-  if(!('speechSynthesis' in window)){
-    alert('Озвучення не підтримується цим браузером.');
-    return;
-  }
-
-  speechSynthesis.cancel();
-
-  const utterance = new SpeechSynthesisUtterance(text);
-  utterance.lang = 'it-IT';
-  utterance.rate = 0.85;
-  utterance.pitch = 1.05;
-
+// ITALIAN SPEECH
+function speak(text){
+  if(!("speechSynthesis" in window)){alert("Озвучення не підтримується цим браузером.");return;}
+  speechSynthesis.cancel(); const utterance = new SpeechSynthesisUtterance(text);
+  utterance.lang = "it-IT"; utterance.rate = .85; utterance.pitch = 1.05;
   const voices = speechSynthesis.getVoices();
-
-  const italianVoices = voices.filter(voice =>
-    voice.lang.toLowerCase().startsWith('it')
-  );
-
-  const femaleVoice = italianVoices.find(voice =>
-    /female|woman|femminile|alice|elsa|lucia|paola/i.test(voice.name)
-  );
-
-  if(femaleVoice){
-    utterance.voice = femaleVoice;
-  } else if(italianVoices.length > 0){
-    utterance.voice = italianVoices[0];
-  }
-
+  const italianVoices = voices.filter(voice => voice.lang.toLowerCase().startsWith("it"));
+  const femaleVoice = italianVoices.find(voice => /female|woman|femminile|alice|elsa|lucia|paola/i.test(voice.name));
+  if(femaleVoice) utterance.voice = femaleVoice; else if(italianVoices.length) utterance.voice = italianVoices[0];
   speechSynthesis.speak(utterance);
 }
+
+// Запускаємо всі вправи після завантаження сторінки
+showCard();
+startMatchingGame();
+startQuiz();
+startAudioQuiz();
+startGapQuiz();
 </script>
 </body>
 </html>
