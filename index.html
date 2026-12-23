@@ -30,10 +30,22 @@ h2{font-size:25px;margin:38px 0 16px}
 .lesson-head{display:flex;justify-content:space-between;gap:12px;align-items:center}
 .pill{background:#e9f7e9;color:#39844c;border-radius:30px;padding:7px 13px;font-size:13px;font-weight:900}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:18px}
+
 .word{background:#faf8ff;border-radius:18px;padding:17px;text-align:center}
 .word .emoji{font-size:32px}
 .word h3{margin:7px 0 2px;font-size:20px}
 .word p{margin:3px;color:#777}
+
+.flashcard{height:245px;padding:0;background:transparent;perspective:1000px;cursor:pointer}
+.card-inner{position:relative;width:100%;height:100%;transition:transform .65s;transform-style:preserve-3d}
+.flashcard.flipped .card-inner{transform:rotateY(180deg)}
+.card-front,.card-back{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;padding:17px;display:flex;flex-direction:column;align-items:center;justify-content:center;box-sizing:border-box}
+.card-front{background:#faf8ff}
+.card-back{background:#eee8ff;transform:rotateY(180deg)}
+.card-back h3{color:var(--purple);margin:5px}
+.card-back p{margin:5px;color:#555}
+.flashcard .listen{cursor:pointer}
+
 button{cursor:pointer;font-family:inherit}
 .listen{border:0;background:#eae3ff;color:var(--purple);padding:9px 15px;border-radius:14px;font-weight:900;margin-top:9px}
 .primary{border:0;background:var(--purple);color:white;padding:14px 23px;border-radius:16px;font-size:16px;font-weight:900}
@@ -71,14 +83,116 @@ footer{text-align:center;padding:25px;color:#888}
     <span class="pill">✨ Перша тема</span>
   </div>
   <p>Знайомимося з лексикою, яка знадобиться в італійському ресторані.</p>
-  <div class="cards">
-    <div class="word"><div class="emoji">📖</div><h3>il menù</h3><p>меню</p><button class="listen" onclick="speak('il menù')">🔊 Слухати</button></div>
-    <div class="word"><div class="emoji">👨‍🍳</div><h3>il cameriere</h3><p>офіціант</p><button class="listen" onclick="speak('il cameriere')">🔊 Слухати</button></div>
-    <div class="word"><div class="emoji">🪑</div><h3>il tavolo</h3><p>стіл</p><button class="listen" onclick="speak('il tavolo')">🔊 Слухати</button></div>
-    <div class="word"><div class="emoji">🧾</div><h3>il conto</h3><p>рахунок</p><button class="listen" onclick="speak('il conto')">🔊 Слухати</button></div>
-    <div class="word"><div class="emoji">🍽️</div><h3>il piatto</h3><p>страва, тарілка</p><button class="listen" onclick="speak('il piatto')">🔊 Слухати</button></div>
-    <div class="word"><div class="emoji">🥛</div><h3>il bicchiere</h3><p>склянка</p><button class="listen" onclick="speak('il bicchiere')">🔊 Слухати</button></div>
+ 
+<div class="cards">
+  <div class="word flashcard" onclick="this.classList.toggle('flipped')">
+    <div class="card-inner">
+      <div class="card-front">
+        <div class="emoji">📖</div>
+        <h3>il menù</h3>
+        <p>Натисни, щоб перевернути</p>
+        <button class="listen" onclick="event.stopPropagation();speak('il menù')">🔊 Слухати</button>
+      </div>
+      <div class="card-back">
+        <h3>il menù</h3>
+        <p>меню</p>
+        <p><b>Множина:</b> i menù</p>
+        <p><i>Posso vedere il menù?</i></p>
+        <button class="listen" onclick="event.stopPropagation();speak('Posso vedere il menù?')">🔊 Приклад</button>
+      </div>
+    </div>
   </div>
+
+  <div class="word flashcard" onclick="this.classList.toggle('flipped')">
+    <div class="card-inner">
+      <div class="card-front">
+        <div class="emoji">👨‍🍳</div>
+        <h3>il cameriere</h3>
+        <p>Натисни, щоб перевернути</p>
+        <button class="listen" onclick="event.stopPropagation();speak('il cameriere')">🔊 Слухати</button>
+      </div>
+      <div class="card-back">
+        <h3>il cameriere</h3>
+        <p>офіціант</p>
+        <p><b>Жіночий рід:</b> la cameriera</p>
+        <p><i>Chiamo il cameriere.</i></p>
+        <button class="listen" onclick="event.stopPropagation();speak('Chiamo il cameriere.')">🔊 Приклад</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="word flashcard" onclick="this.classList.toggle('flipped')">
+    <div class="card-inner">
+      <div class="card-front">
+        <div class="emoji">🪑</div>
+        <h3>il tavolo</h3>
+        <p>Натисни, щоб перевернути</p>
+        <button class="listen" onclick="event.stopPropagation();speak('il tavolo')">🔊 Слухати</button>
+      </div>
+      <div class="card-back">
+        <h3>il tavolo</h3>
+        <p>стіл</p>
+        <p><b>Множина:</b> i tavoli</p>
+        <p><i>Il tavolo è libero.</i></p>
+        <button class="listen" onclick="event.stopPropagation();speak('Il tavolo è libero.')">🔊 Приклад</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="word flashcard" onclick="this.classList.toggle('flipped')">
+    <div class="card-inner">
+      <div class="card-front">
+        <div class="emoji">🧾</div>
+        <h3>il conto</h3>
+        <p>Натисни, щоб перевернути</p>
+        <button class="listen" onclick="event.stopPropagation();speak('il conto')">🔊 Слухати</button>
+      </div>
+      <div class="card-back">
+        <h3>il conto</h3>
+        <p>рахунок</p>
+        <p><b>Множина:</b> i conti</p>
+        <p><i>Chiedo il conto.</i></p>
+        <button class="listen" onclick="event.stopPropagation();speak('Chiedo il conto.')">🔊 Приклад</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="word flashcard" onclick="this.classList.toggle('flipped')">
+    <div class="card-inner">
+      <div class="card-front">
+        <div class="emoji">🍽️</div>
+        <h3>il piatto</h3>
+        <p>Натисни, щоб перевернути</p>
+        <button class="listen" onclick="event.stopPropagation();speak('il piatto')">🔊 Слухати</button>
+      </div>
+      <div class="card-back">
+        <h3>il piatto</h3>
+        <p>страва, тарілка</p>
+        <p><b>Множина:</b> i piatti</p>
+        <p><i>Questo piatto è buonissimo!</i></p>
+        <button class="listen" onclick="event.stopPropagation();speak('Questo piatto è buonissimo!')">🔊 Приклад</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="word flashcard" onclick="this.classList.toggle('flipped')">
+    <div class="card-inner">
+      <div class="card-front">
+        <div class="emoji">🥛</div>
+        <h3>il bicchiere</h3>
+        <p>Натисни, щоб перевернути</p>
+        <button class="listen" onclick="event.stopPropagation();speak('il bicchiere')">🔊 Слухати</button>
+      </div>
+      <div class="card-back">
+        <h3>il bicchiere</h3>
+        <p>склянка</p>
+        <p><b>Множина:</b> i bicchieri</p>
+        <p><i>Un bicchiere d'acqua, grazie.</i></p>
+        <button class="listen" onclick="event.stopPropagation();speak('Un bicchiere d’acqua, grazie.')">🔊 Приклад</button>
+      </div>
+    </div>
+  </div>
+</div>
 </section>
 </main>
 <footer>Paroliamo · Impara, gioca, parla! 💜</footer>
