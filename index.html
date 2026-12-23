@@ -555,6 +555,198 @@ footer{text-align:center;padding:25px;color:#888}
     font-size:13px;
   }
 }
+/* FILL IN THE GAPS */
+
+.gap-box{
+  max-width:760px;
+  margin:35px auto 25px;
+  padding:25px;
+  background:#f4fbf8;
+  border:1px solid #dff1e9;
+  border-radius:24px;
+  text-align:center;
+}
+
+.gap-heading h2{
+  color:var(--purple);
+  margin:8px 0;
+  font-size:25px;
+}
+
+.gap-heading p{
+  color:#777;
+  margin:5px 0 22px;
+}
+
+.gap-icon{
+  font-size:38px;
+}
+
+.gap-stats{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  margin:20px 0 12px;
+  color:var(--purple);
+  font-weight:800;
+}
+
+.gap-progress{
+  height:9px;
+  background:#e3eee9;
+  border-radius:20px;
+  overflow:hidden;
+  margin-bottom:22px;
+}
+
+#gapProgressFill{
+  height:100%;
+  width:0%;
+  background:#70c9a0;
+  border-radius:20px;
+  transition:width .35s;
+}
+
+.gap-emoji{
+  font-size:55px;
+  margin:15px 0;
+}
+
+.gap-box h3{
+  color:#51416f;
+  font-size:20px;
+  margin:12px 0 18px;
+}
+
+.gap-hint{
+  display:inline-block;
+  margin:5px auto 15px;
+  padding:11px 20px;
+  border:2px solid #d9d0f2;
+  border-radius:14px;
+  background:white;
+  color:#7254a5;
+  font-family:inherit;
+  font-size:15px;
+  font-weight:800;
+  cursor:pointer;
+}
+
+.gap-hint:hover{
+  background:#f0eaff;
+  transform:translateY(-2px);
+}
+
+.gap-hint-text{
+  max-width:480px;
+  margin:0 auto 18px;
+  padding:13px 16px;
+  border:2px solid #c8b8ee;
+  border-radius:14px;
+  background:#f0eaff;
+  color:#62468e;
+  font-weight:700;
+  line-height:1.5;
+}
+
+.gap-translation{
+  min-height:24px;
+  color:#8a7b9f;
+  margin:0 0 18px;
+}
+
+.gap-options{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:11px;
+  max-width:480px;
+  margin:0 auto;
+}
+
+.gap-option{
+  padding:15px;
+  border:2px solid #e8e0ff;
+  border-radius:15px;
+  background:white;
+  color:#51416f;
+  font-family:inherit;
+  font-size:16px;
+  font-weight:800;
+  cursor:pointer;
+  transition:all .2s;
+}
+
+.gap-option:hover:not(:disabled){
+  border-color:var(--purple);
+  transform:translateY(-2px);
+}
+
+.gap-option.correct{
+  background:#e1f7e9;
+  border-color:#62c78a;
+  color:#287c48;
+}
+
+.gap-option.wrong{
+  background:#ffe7e7;
+  border-color:#ed8585;
+  color:#b83c3c;
+}
+
+.gap-option:disabled{
+  cursor:default;
+}
+
+.gap-feedback{
+  min-height:28px;
+  margin:17px 0;
+  font-weight:800;
+  color:#6b568d;
+}
+
+#gapNext:disabled{
+  opacity:.45;
+  cursor:not-allowed;
+}
+
+.gap-result{
+  padding:20px 5px;
+}
+
+.gap-result h3{
+  color:var(--purple);
+  font-size:27px;
+}
+
+.gap-result p{
+  font-size:19px;
+  color:#66547f;
+  margin:20px 0;
+}
+
+@media(max-width:600px){
+  .gap-box{
+    padding:16px;
+    margin:25px auto;
+  }
+
+  .gap-heading h2{
+    font-size:22px;
+  }
+
+  .gap-box h3{
+    font-size:18px;
+  }
+
+  .gap-option{
+    font-size:15px;
+    padding:13px;
+  }
+
+  .gap-stats{
+    font-size:13px;
+  }
+}
 </style>
 </head>
 <body>
@@ -752,8 +944,15 @@ footer{text-align:center;padding:25px;color:#888}
 
   <div id="gapContent">
     <div class="gap-emoji">📝</div>
-    <h3 id="gapSentence">Vorrei un ___ d'acqua.</h3>
-    <p id="gapTranslation" class="gap-translation"></p>
+<h3 id="gapSentence">Vorrei un ___ d'acqua.</h3>
+
+<button id="gapHint" class="gap-hint" onclick="showGapHint()">
+  💡 Показати підказку
+</button>
+
+<p id="gapHintText" class="gap-hint-text" style="display:none"></p>
+
+<p id="gapTranslation" class="gap-translation"></p>
 
     <div id="gapOptions" class="gap-options"></div>
     <p id="gapFeedback" class="gap-feedback"></p>
@@ -1377,6 +1576,7 @@ const gapQuestions = [
   {
     sentence:"Vorrei un ___ d'acqua, per favore.",
     answer:"bicchiere",
+    hint:"Я хотів/хотіла б склянку води, будь ласка.",
     options:["bicchiere","tavolo","menù"],
     translation:"Я хотів/хотіла б склянку води, будь ласка.",
     explanation:"Un bicchiere d'acqua = склянка води."
@@ -1384,6 +1584,7 @@ const gapQuestions = [
   {
     sentence:"Scusi, posso vedere il ___?",
     answer:"menù",
+    hint:"Вибачте, можна подивитися меню?",
     options:["conto","menù","piatto"],
     translation:"Вибачте, можна подивитися меню?",
     explanation:"Il menù = меню."
@@ -1391,6 +1592,7 @@ const gapQuestions = [
   {
     sentence:"Il ___ è molto gentile.",
     answer:"cameriere",
+    hint:"Офіціант дуже привітний.",
     options:["cameriere","bicchiere","tavolo"],
     translation:"Офіціант дуже привітний.",
     explanation:"Il cameriere = офіціант."
@@ -1398,6 +1600,7 @@ const gapQuestions = [
   {
     sentence:"Questo ___ è libero?",
     answer:"tavolo",
+    hint:"Цей столик вільний?",
     options:["piatto","tavolo","conto"],
     translation:"Цей столик вільний?",
     explanation:"Il tavolo = стіл / столик."
@@ -1405,6 +1608,7 @@ const gapQuestions = [
   {
     sentence:"Il ___, per favore!",
     answer:"conto",
+    hint:"Рахунок, будь ласка!",
     options:["menù","conto","cameriere"],
     translation:"Рахунок, будь ласка!",
     explanation:"Il conto = рахунок."
@@ -1412,6 +1616,7 @@ const gapQuestions = [
   {
     sentence:"Questo ___ è buonissimo!",
     answer:"piatto",
+    hint:"Ця страва дуже смачна!",
     options:["bicchiere","piatto","tavolo"],
     translation:"Ця страва дуже смачна!",
     explanation:"Il piatto = страва або тарілка."
@@ -1421,7 +1626,8 @@ const gapQuestions = [
 let currentGapQuestion = 0;
 let gapPoints = 0;
 let gapAnswered = false;
-
+let gapHintUsed = false;
+  
 function startGapQuiz(){
   currentGapQuestion = 0;
   gapPoints = 0;
@@ -1448,6 +1654,11 @@ function showGapQuestion(){
 
   document.getElementById("gapSentence").textContent = question.sentence;
   document.getElementById("gapTranslation").textContent = "";
+  document.getElementById("gapHintText").textContent = "";
+document.getElementById("gapHintText").style.display = "none";
+document.getElementById("gapHint").style.display = "inline-block";
+
+gapHintUsed = false;
   document.getElementById("gapFeedback").textContent = "";
 
   const nextButton = document.getElementById("gapNext");
@@ -1474,7 +1685,17 @@ function showGapQuestion(){
     optionsContainer.appendChild(button);
   });
 }
+function showGapHint(){
+  if(gapAnswered) return;
 
+  const question = gapQuestions[currentGapQuestion];
+
+  document.getElementById("gapHintText").textContent =
+    "💡 " + question.hint;
+
+  document.getElementById("gapHintText").style.display = "block";
+  document.getElementById("gapHint").style.display = "none";
+}
 function checkGapAnswer(button, answer){
   if(gapAnswered) return;
 
@@ -1492,8 +1713,8 @@ function checkGapAnswer(button, answer){
   });
 
   if(answer === question.answer){
-    gapPoints++;
-    playSound("correct");
+  gapPoints += gapHintUsed ? 0.5 : 1;
+  playSound("correct");
 
     document.getElementById("gapFeedback").textContent =
       "🎉 Bravissima! " + question.explanation;
