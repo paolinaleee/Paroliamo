@@ -210,6 +210,170 @@ footer{text-align:center;padding:25px;color:#888}
   }
 }
 
+/* QUIZ GAME */
+
+.quiz-box{
+  max-width:760px;
+  margin:35px auto 25px;
+  padding:25px;
+  background:#f4fbf8;
+  border:1px solid #dff1e9;
+  border-radius:24px;
+  text-align:center;
+}
+
+.quiz-heading h2{
+  color:var(--purple);
+  margin:8px 0;
+  font-size:25px;
+}
+
+.quiz-heading p{
+  color:#777;
+  margin:5px 0 22px;
+}
+
+.quiz-icon{
+  font-size:38px;
+}
+
+.quiz-stats{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  margin:20px 0 12px;
+  color:var(--purple);
+  font-weight:800;
+}
+
+.quiz-progress{
+  height:9px;
+  background:#e3eee9;
+  border-radius:20px;
+  overflow:hidden;
+  margin-bottom:22px;
+}
+
+#quizProgressFill{
+  height:100%;
+  width:0%;
+  background:#70c9a0;
+  border-radius:20px;
+  transition:width .35s;
+}
+
+.quiz-emoji{
+  font-size:65px;
+  margin:15px 0;
+}
+
+.quiz-box h3{
+  color:#51416f;
+  font-size:20px;
+  margin:12px 0 20px;
+}
+
+.quiz-options{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:11px;
+  max-width:480px;
+  margin:0 auto;
+}
+
+.quiz-option{
+  padding:15px;
+  border:2px solid #e8e0ff;
+  border-radius:15px;
+  background:white;
+  color:#51416f;
+  font-family:inherit;
+  font-size:16px;
+  font-weight:800;
+  cursor:pointer;
+  transition:all .2s;
+}
+
+.quiz-option:hover:not(:disabled){
+  border-color:var(--purple);
+  transform:translateY(-2px);
+}
+
+.quiz-option.correct{
+  background:#e1f7e9;
+  border-color:#62c78a;
+  color:#287c48;
+}
+
+.quiz-option.wrong{
+  background:#ffe7e7;
+  border-color:#ed8585;
+  color:#b83c3c;
+}
+
+.quiz-option:disabled{
+  cursor:default;
+}
+
+.quiz-feedback{
+  min-height:28px;
+  margin:17px 0;
+  font-weight:800;
+  color:#6b568d;
+}
+
+#quizNext{
+  margin-top:5px;
+}
+
+#quizNext:disabled{
+  opacity:.45;
+  cursor:not-allowed;
+}
+
+.quiz-result{
+  padding:20px 5px;
+}
+
+.quiz-result h3{
+  color:var(--purple);
+  font-size:27px;
+}
+
+.quiz-result p{
+  font-size:19px;
+  color:#66547f;
+  margin:20px 0;
+}
+
+@media(max-width:600px){
+  .quiz-box{
+    padding:16px;
+    margin:25px auto;
+  }
+
+  .quiz-heading h2{
+    font-size:22px;
+  }
+
+  .quiz-emoji{
+    font-size:55px;
+  }
+
+  .quiz-box h3{
+    font-size:18px;
+  }
+
+  .quiz-option{
+    font-size:15px;
+    padding:13px;
+  }
+
+  .quiz-stats{
+    font-size:13px;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -310,6 +474,40 @@ footer{text-align:center;padding:25px;color:#888}
   <button class="primary game-restart" onclick="startMatchingGame()">
     🔄 Почати знову
   </button>
+</div>
+
+<div class="quiz-box">
+  <div class="quiz-heading">
+    <span class="quiz-icon">🧠</span>
+    <h2>Indovina la parola!</h2>
+    <p>Leggi la domanda e scegli la risposta corretta.</p>
+  </div>
+
+  <div class="quiz-stats">
+    <span id="quizCounter">Запитання 1 із 6</span>
+    <span id="quizScore">⭐ 0 балів</span>
+  </div>
+
+  <div class="quiz-progress">
+    <div id="quizProgressFill"></div>
+  </div>
+
+  <div id="quizContent">
+    <div class="quiz-emoji" id="quizEmoji">🍽️</div>
+    <h3 id="quizQuestion">Як італійською буде «меню»?</h3>
+    <div class="quiz-options" id="quizOptions"></div>
+    <p id="quizFeedback" class="quiz-feedback"></p>
+    <button id="quizNext" class="primary" onclick="nextQuizQuestion()" disabled>
+      Наступне запитання →
+    </button>
+  </div>
+
+  <div id="quizResult" class="quiz-result" style="display:none">
+    <div class="quiz-emoji">🏆</div>
+    <h3>Complimenti!</h3>
+    <p id="quizFinalScore"></p>
+    <button class="primary" onclick="startQuiz()">🔄 Спробувати ще раз</button>
+  </div>
 </div>
 
 </section>
@@ -511,6 +709,178 @@ function checkMatch(){
 
 // Запускаємо гру при відкритті сторінки
 startMatchingGame();
+
+// QUIZ GAME: INDOVINA LA PAROLA
+
+const quizQuestions = [
+  {
+    emoji:"📖",
+    question:"Як італійською буде «меню»?",
+    options:["il menù","il conto","il piatto"],
+    answer:"il menù",
+    explanation:"Il menù — це меню."
+  },
+  {
+    emoji:"👨‍🍳",
+    question:"Хто такий il cameriere?",
+    options:["кухар","офіціант","власник ресторану"],
+    answer:"офіціант",
+    explanation:"Il cameriere — офіціант, la cameriera — офіціантка."
+  },
+  {
+    emoji:"🪑",
+    question:"Як італійською буде «стіл»?",
+    options:["la sedia","il bicchiere","il tavolo"],
+    answer:"il tavolo",
+    explanation:"Il tavolo — стіл. La sedia — стілець."
+  },
+  {
+    emoji:"🧾",
+    question:"Що означає il conto?",
+    options:["рахунок","меню","замовлення"],
+    answer:"рахунок",
+    explanation:"Il conto — рахунок у ресторані."
+  },
+  {
+    emoji:"🍽️",
+    question:"Як італійською буде «страва»?",
+    options:["il piatto","il pane","il bicchiere"],
+    answer:"il piatto",
+    explanation:"Il piatto — страва або тарілка."
+  },
+  {
+    emoji:"🥛",
+    question:"Що означає il bicchiere?",
+    options:["пляшка","склянка","чашка"],
+    answer:"склянка",
+    explanation:"Il bicchiere — склянка."
+  }
+];
+
+let currentQuizQuestion = 0;
+let quizPoints = 0;
+let quizAnswered = false;
+
+function startQuiz(){
+  currentQuizQuestion = 0;
+  quizPoints = 0;
+  quizAnswered = false;
+
+  document.getElementById("quizContent").style.display = "block";
+  document.getElementById("quizResult").style.display = "none";
+
+  showQuizQuestion();
+}
+
+function showQuizQuestion(){
+  const question = quizQuestions[currentQuizQuestion];
+
+  quizAnswered = false;
+
+  document.getElementById("quizCounter").textContent =
+    "Запитання " + (currentQuizQuestion + 1) + " із " + quizQuestions.length;
+
+  document.getElementById("quizScore").textContent =
+    "⭐ " + quizPoints + " балів";
+
+  document.getElementById("quizProgressFill").style.width =
+    (currentQuizQuestion / quizQuestions.length * 100) + "%";
+
+  document.getElementById("quizEmoji").textContent = question.emoji;
+  document.getElementById("quizQuestion").textContent = question.question;
+  document.getElementById("quizFeedback").textContent = "";
+
+  const nextButton = document.getElementById("quizNext");
+  nextButton.disabled = true;
+  nextButton.textContent =
+    currentQuizQuestion === quizQuestions.length - 1
+      ? "Побачити результат →"
+      : "Наступне запитання →";
+
+  const optionsBox = document.getElementById("quizOptions");
+  optionsBox.innerHTML = "";
+
+  question.options.forEach(option => {
+    const button = document.createElement("button");
+
+    button.type = "button";
+    button.className = "quiz-option";
+    button.textContent = option;
+
+    button.addEventListener("click", () => checkQuizAnswer(button, option));
+
+    optionsBox.appendChild(button);
+  });
+}
+
+function checkQuizAnswer(button, answer){
+  if(quizAnswered) return;
+
+  quizAnswered = true;
+
+  const question = quizQuestions[currentQuizQuestion];
+  const buttons = document.querySelectorAll(".quiz-option");
+
+  buttons.forEach(optionButton => {
+    optionButton.disabled = true;
+
+    if(optionButton.textContent === question.answer){
+      optionButton.classList.add("correct");
+    }
+  });
+
+  const feedback = document.getElementById("quizFeedback");
+
+  if(answer === question.answer){
+    quizPoints++;
+    feedback.textContent = "🎉 Bravissima! Правильна відповідь! " +
+      question.explanation;
+  } else {
+    button.classList.add("wrong");
+    feedback.textContent = "😊 Не зовсім! " + question.explanation;
+  }
+
+  document.getElementById("quizScore").textContent =
+    "⭐ " + quizPoints + " балів";
+
+  document.getElementById("quizNext").disabled = false;
+}
+
+function nextQuizQuestion(){
+  if(!quizAnswered) return;
+
+  currentQuizQuestion++;
+
+  if(currentQuizQuestion < quizQuestions.length){
+    showQuizQuestion();
+  } else {
+    finishQuiz();
+  }
+}
+
+function finishQuiz(){
+  document.getElementById("quizProgressFill").style.width = "100%";
+  document.getElementById("quizContent").style.display = "none";
+  document.getElementById("quizResult").style.display = "block";
+
+  let message = "";
+
+  if(quizPoints === 6){
+    message = "Perfetto! Hai risposto a tutte le domande! 🏆";
+  } else if(quizPoints >= 4){
+    message = "Molto bene! Прекрасний результат! 🌟";
+  } else if(quizPoints >= 2){
+    message = "Bravo! Ще трохи практики — і буде чудово! 💜";
+  } else {
+    message = "Не здавайся! Повтори слова та спробуй ще раз! 🌱";
+  }
+
+  document.getElementById("quizFinalScore").textContent =
+    "Твій результат: " + quizPoints + " із 6 балів. " + message;
+}
+
+// Запускаємо тест при завантаженні сторінки
+startQuiz();
 
 function speak(text){
  if(!('speechSynthesis' in window)){alert('Озвучення не підтримується цим браузером.');return}
